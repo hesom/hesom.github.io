@@ -4,6 +4,7 @@ import { parse } from 'parse5';
 import { languages, home, studies, urlFor } from '../src/data/studies.ts';
 import { publications, code, github, linkedin, scholar, references, figureSources } from '../src/data/publications.ts';
 import { cvPaths } from '../src/data/cv.ts';
+import { l2s } from '../src/data/copy.ts';
 import { depthScores, houseScores, flowScores, memorial, renderingColor, renderingDepth, sensorScores, tasks } from '../src/data/measurements.ts';
 
 const directory = resolve(process.argv[2] || 'dist');
@@ -18,6 +19,7 @@ const titles = new Set();
 const descriptions = new Set();
 const permittedPdfs = Object.values(cvPaths).map(path => path.slice(1));
 const permittedLinks = new Set([
+  l2s.url,
   ...Object.values(publications).map(p => p.url), ...Object.values(code), github, linkedin, scholar, ...Object.values(references),
 ]);
 
@@ -309,6 +311,7 @@ for (const name of files) {
     check(attribute(demo, 'href') === mount + urlFor(lang, studies.find(item => item.id === 'rendering')),
       path + ' missing link from Dragon to rendering study');
     check(anchors.includes(scholar), path + ' missing Scholar profile');
+    check(anchors.includes(l2s.url), path + ' missing Learning to Sense research unit link');
     check(content(tags('body')[0]).includes('Outlier Removal'), path + ' missing Outlier Removal caption');
   }
   check(!nodes.some(n => attribute(n, 'id') === 'services'), path + ' obsolete section');

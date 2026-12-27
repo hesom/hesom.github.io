@@ -1,5 +1,10 @@
 export const sections = ['work', 'about', 'publications', 'contact'] as const;
 
+export const l2s = {
+  label: 'Learning to Sense (L2S)',
+  url: 'https://www.zess.uni-siegen.de/research/research-projects/dfg-research-unit-learning-to-sense/',
+};
+
 export const copy = {
   en: {
     title: 'Hendrik Sommerhoff — Machine Learning & Computer Vision',
@@ -26,7 +31,8 @@ export const copy = {
     timelineLabel: 'Experience and education at the University of Siegen',
     timeline: [
       ['Jul 2026', 'Doctorate, Dr. rer. nat.', 'Sensor optimization and image enhancement'],
-      ['Jun 2019 – Jul 2026', 'Doctoral researcher', 'Computer Graphics Group, full-time'],
+      ['Jun 2019 – Jul 2026', 'Doctoral researcher', 'Computer Graphics Group, full-time',
+        { prefix: 'Member of DFG Research Unit 5336', ...l2s }],
       ['May 2019', 'MSc in Computer Science', 'Visual Computing'],
       ['2017 – 2019', 'Student research assistant', 'Time-of-flight camera simulation and optical flow'],
       ['Oct 2016', 'BSc in Computer Science', 'Minor in Mathematics'],
@@ -78,7 +84,8 @@ export const copy = {
     timelineLabel: 'Berufserfahrung und Abschlüsse an der Universität Siegen',
     timeline: [
       ['Juli 2026', 'Promotion, Dr. rer. nat.', 'Sensoroptimierung und Bildverbesserung'],
-      ['Juni 2019 – Juli 2026', 'Wissenschaftlicher Mitarbeiter', 'Computergraphik, Vollzeit'],
+      ['Juni 2019 – Juli 2026', 'Wissenschaftlicher Mitarbeiter', 'Computergraphik, Vollzeit',
+        { prefix: 'Mitglied der DFG-Forschungsgruppe 5336', ...l2s }],
       ['Mai 2019', 'M.Sc. Informatik', 'Visual Computing'],
       ['2017 – 2019', 'Studentische Hilfskraft', 'Simulation von Time-of-Flight-Kameras und Optical Flow'],
       ['Okt. 2016', 'B.Sc. Informatik', 'Nebenfach Mathematik'],

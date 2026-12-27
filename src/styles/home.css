@@ -98,6 +98,8 @@
 }
 .timeline li + li { margin-top: 1.4rem; padding-top: 1.4rem; border-top: var(--rule); }
 .timeline h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+.timeline a { color: var(--teal); text-decoration-line: underline; }
+.timeline a:hover { color: var(--teal-dark); }
 .timeline p, .citation p { font-size: .97rem; color: var(--secondary); margin-top: .35rem; }
 .cv-download {
   margin-top: 1.85rem;

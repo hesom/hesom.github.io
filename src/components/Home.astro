@@ -70,10 +70,14 @@ const recentCount = 5;
         </a>
       </div>
       <ol class="timeline" aria-label={t.timelineLabel}>
-        {t.timeline.map(([date, title, detail]) => (
+        {t.timeline.map(([date, title, detail, affiliation]) => (
           <li>
             <span class="years">{date}</span>
-            <div><h3>{title}</h3><p>{detail}</p></div>
+            <div>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              {affiliation && <p>{affiliation.prefix} <a href={affiliation.url}>{affiliation.label}</a></p>}
+            </div>
           </li>
         ))}
       </ol>
