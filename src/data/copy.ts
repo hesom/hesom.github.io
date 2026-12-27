@@ -28,7 +28,7 @@ export const copy = {
     bio: [
       ['How much can a neural network recover from a handful of pixels? I work on both sides of that question, from where a camera takes its measurements to how a model interprets them.'],
       [
-        'During my PhD at the University of Siegen, I worked closely with the ', l2s,
+        'Prof. Dr. Andreas Kolb supervised my PhD in the Computer Graphics Group at the University of Siegen. I worked closely with the ', l2s,
         ' research unit. For our ',
         { label: 'paper on sensor layouts', url: publications.sensors.url },
         ', I built a camera simulator in PyTorch that let us optimize the sensor’s pixel layout and the neural network’s weights together.',
@@ -86,7 +86,7 @@ export const copy = {
     bio: [
       ['Wie viel kann ein neuronales Netz aus wenigen Pixeln rekonstruieren? Mich interessiert, wie die Abtastung einer Szene beeinflusst, was ein Netz aus den Messdaten lernen kann.'],
       [
-        'Während meiner Promotion an der Universität Siegen habe ich eng mit der Forschungsgruppe ', l2s,
+        'Ich habe bei Prof. Dr. Andreas Kolb in der Arbeitsgruppe Computergraphik der Universität Siegen promoviert. Dabei habe ich eng mit der Forschungsgruppe ', l2s,
         ' zusammengearbeitet. Für unsere ',
         { label: 'Publikation zu Sensorlayouts', url: publications.sensors.url },
         ' habe ich in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir die Pixelanordnung des Sensors und die Gewichte eines neuronalen Netzes gemeinsam optimieren.',
