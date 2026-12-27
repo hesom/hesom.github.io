@@ -29,9 +29,9 @@ export const copy = {
       ['How much can a neural network recover from a handful of pixels? I work on both sides of that question, from where a camera takes its measurements to how a model interprets them.'],
       [
         'During my PhD at the University of Siegen, I worked closely with the ', l2s,
-        ' research unit. I built a camera simulator in PyTorch so we could train a neural network and learn the sensor’s pixel layout together. Our ',
+        ' research unit. For our ',
         { label: 'paper on sensor layouts', url: publications.sensors.url },
-        ' was a milestone for the group.',
+        ', I built a camera simulator in PyTorch that let us optimize the sensor’s pixel layout and the neural network’s weights together.',
       ],
       ['I also trained a network to correct depth maps and wrote a real-time point cloud renderer in C++ and OpenGL.'],
     ],
@@ -87,9 +87,9 @@ export const copy = {
       ['Wie viel kann ein neuronales Netz aus wenigen Pixeln rekonstruieren? Mich interessiert, wie die Abtastung einer Szene beeinflusst, was ein Netz aus den Messdaten lernen kann.'],
       [
         'Während meiner Promotion an der Universität Siegen habe ich eng mit der Forschungsgruppe ', l2s,
-        ' zusammengearbeitet. Ich habe in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir beim Training eines neuronalen Netzes auch die Pixelanordnung des Sensors optimieren. Unsere ',
+        ' zusammengearbeitet. Für unsere ',
         { label: 'Publikation zu Sensorlayouts', url: publications.sensors.url },
-        ' war ein Meilenstein für die Forschungsgruppe.',
+        ' habe ich in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir die Pixelanordnung des Sensors und die Gewichte eines neuronalen Netzes gemeinsam optimieren.',
       ],
       ['Außerdem habe ich ein Netz zur Korrektur von Tiefenbildern trainiert und in C++ und OpenGL einen Echtzeit-Renderer für Punktwolken geschrieben.'],
     ],
