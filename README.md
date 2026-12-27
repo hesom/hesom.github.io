@@ -21,8 +21,8 @@ npm run preview
 ```
 
 - `npm run check` checks TypeScript and Astro components.
-- `npm run build` regenerates the static pages and responsive image sizes in `dist/`.
-- `npm run check:site` inspects an existing build. It checks localized routes, language links, anchors, assets, metadata, PDF paths and allowed outbound links. It compares the bibliography, first-author links, results, chart scales and figure references with the source data. Confirm live external links and PDF contents separately.
+- `npm run build` regenerates the static pages, responsive images, sitemap and sharing cards in `dist/`.
+- `npm run check:site` inspects an existing build. It checks localized routes, language links, anchors, assets, metadata, sitemap coverage, structured data, sharing images, PDF paths and allowed outbound links. It compares the bibliography, first-author links, results, chart scales and figure references with the source data. Confirm live external links and PDF contents separately.
 - `npm run test` runs all three commands in order.
 
 Both servers bind to the local machine. Use `npm run preview -- status` and `npm run preview -- stop` for a background preview. The equivalent development commands use `dev` in place of `preview`. For a foreground process, use Ctrl+C. Rebuild after changing content or configuration to update the production preview.
@@ -40,6 +40,9 @@ The npm overrides are scoped to SVGO 4.1.0, which Astro uses at build time. They
 | Published panels, pairings, alt text and captions | [src/data/media.ts](src/data/media.ts) and [src/assets/papers](src/assets/papers) |
 | Comparative tables, controls and localized explanations | [src/components/evidence](src/components/evidence) |
 | Page frame, typography and layout | [src/layouts/Page.astro](src/layouts/Page.astro) and [src/styles](src/styles) |
+| Canonical URLs, language links, structured data and social metadata | [src/components/Metadata.astro](src/components/Metadata.astro) |
+| Sharing card layout and figures | [src/social/card.ts](src/social/card.ts) |
+| Sitemap entries | [src/pages/sitemap.xml.ts](src/pages/sitemap.xml.ts) |
 
 ### Update the publication list
 
@@ -55,7 +58,8 @@ The title page of the 2019 Lipschitz work identifies it as a master’s thesis, 
 2. Add the matching ID, one shared slug and both translations to `studies.ts`. Array order controls the work list and the next-study link. Keep individual implementation work separate from the team’s findings.
 3. Store measurements once in `measurements.ts` with a paper and table reference. Add a localized results component under `src/components/evidence/` and register it in the `Evidence` map in `src/pages/[...lang]/work/[slug].astro`. The same route generates both languages. Include the baseline, dataset, units, scope and an accessible static view.
 4. Register the original figure in `figureSources`, then add the image or comparison and `workImages` entry in `media.ts`. Only compare aligned views with a known source and permission. For a single figure, follow the plot in the 2019 study. Register the appropriate figure count and data checks in `scripts/check-site.mjs`.
-5. Run `npm run test`. Inspect the new page in both languages, switch languages from the detail route, test the controls by keyboard and check the page without scripts.
+5. Add the study to `figures` in `src/social/card.ts`. Choose a single figure or two aligned views for a split comparison. The build generates both sharing cards and both sitemap entries automatically.
+6. Run `npm run test`. Inspect the new page and sharing card in both languages, switch languages from the detail route, test the controls by keyboard and check the page without scripts.
 
 ## Research sources and interpretation
 
@@ -99,12 +103,25 @@ The author supplied permission to use these figures. Each figure number links to
 
 DM Sans and IBM Plex Mono are served from the build. Their licences are in [public/licenses](public/licenses).
 
-## Public contact, site origin and CV
+## Public URL and sharing previews
+
+When GitHub Actions builds the site, it uses the repository owner and name to infer the default Pages URL. For example, `username/portfolio` builds for `https://username.github.io/portfolio/` and `username/username.github.io` builds for `https://username.github.io/`. This sets the URLs in the build. Publishing `dist/` is a separate step.
+
+For a custom domain or a release built outside GitHub Actions, set `PUBLIC_SITE_ORIGIN` in the build environment to the full HTTPS URL, including any project path. It takes precedence over the inferred URL. To test a project deployment locally, run
+
+```sh
+PUBLIC_SITE_ORIGIN=https://username.github.io/portfolio/ npm test
+```
+
+Without either setting, local builds use localhost for the sitemap and previews and omit canonical and alternate links. Rebuild with the public URL before publishing.
+
+The build writes `dist/sitemap.xml` and a 1200 × 630 PNG for each page under `dist/social/en/` and `dist/social/de/`. Each page includes Open Graph and Twitter Card tags, plus JSON-LD describing the profile or research article and its citations. After launch, check a public link in LinkedIn Post Inspector and submit the deployed sitemap URL to Google Search Console.
+
+## Public contact and CV
 
 Copy `.env.example` to `.env.local` for local configuration. Any configured value can be visible in the generated HTML.
 
 - Leave `PUBLIC_CONTACT_EMAIL` empty to use LinkedIn as the primary contact link alongside GitHub. A single public address enables the email action. Never extract private contact information from a CV.
-- Leave `PUBLIC_SITE_ORIGIN` empty until the public host is confirmed. Use the actual HTTPS origin with no path, query or fragment. It enables canonical and language-alternate links. The routes assume hosting at the domain root.
 
 Only add website-approved exports with private details removed from the original source document before export. Inspect the PDF text and metadata as well as the visible pages. Covering text with a rectangle leaves the underlying information recoverable. Keep application originals outside the project. Every file under `public/` is copied into the build even if it is unlinked.
 
@@ -121,6 +138,6 @@ All other PDFs are ignored by Git. Keep them outside `public/` since Astro copie
 - [ ] Check both public CV translations for private details and verify the downloads.
 - [ ] Recheck external destinations, especially Scholar, OpenReview and the Springer DOI, which may restrict automated access.
 - [ ] Confirm figure and font permissions, captions, attributions and any separate third-party rights for the underlying datasets and models.
-- [ ] Confirm the host, actual HTTPS origin, root paths and language links. Review the host’s logging and data handling.
+- [ ] Confirm the host, public URL, sitemap, sharing previews and language links. Review the host’s logging and data handling.
 - [ ] Have the owner confirm the applicable German legal and privacy information, including any needed Impressum and Datenschutzerklärung.
 - [ ] Run `npm run test` and review the final production preview in both languages on mobile and desktop.

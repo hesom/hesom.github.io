@@ -26,8 +26,13 @@ export type Study = {
   de: StudyCopy;
 };
 
+// The static checker runs in Node, where routes are relative to the output directory.
+export function sitePath(path: string) {
+  return (import.meta.env?.BASE_URL ?? '/') + path.replace(/^\//, '');
+}
+
 export function home(lang: Language) {
-  return lang === 'de' ? '/de/' : '/';
+  return sitePath(lang === 'de' ? '/de/' : '/');
 }
 
 export function urlFor(lang: Language, study?: Study) {

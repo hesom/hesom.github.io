@@ -31,6 +31,40 @@ function content(node) {
 function attribute(node, key) {
   return node?.attrs.find(a => a.name === key)?.value;
 }
+// Read the actual deployment prefix so check:site also works on a saved Pages build.
+const homeNodes = [...elements(parse(readFileSync(join(directory, 'index.html'), 'utf8')))];
+const deployment = new URL(attribute(homeNodes.find(n => attribute(n, 'property') === 'og:url'), 'content'));
+const mount = deployment.pathname.replace(/\/$/, '');
+const publicUrl = path => deployment.origin + mount + path;
+const localBuild = deployment.hostname === 'localhost';
+check(localBuild || deployment.protocol === 'https:', 'Expected an HTTPS deployment URL');
+
+function checkMetadata(path, lang, study, tags, title, description) {
+  const meta = key => attribute(tags('meta').find(n =>
+    (attribute(n, 'property') || attribute(n, 'name')) === key), 'content');
+  const image = '/social/' + lang + '/' + (study?.id ?? 'home') + '.png';
+  const pageUrl = publicUrl(path);
+  check(meta('og:url') === pageUrl && meta('og:type') === (study ? 'article' : 'website'), path + ' invalid Open Graph page');
+  check(meta('twitter:card') === 'summary_large_image', path + ' missing large image card');
+  for (const prefix of ['og:', 'twitter:']) {
+    check(meta(prefix + 'title') === title && meta(prefix + 'description') === description &&
+      meta(prefix + 'image') === publicUrl(image) && meta(prefix + 'image:alt'), path + ' check ' + prefix + ' metadata');
+  }
+  const png = readFileSync(join(directory, image));
+  check(png.toString('ascii', 1, 4) === 'PNG' && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630,
+    path + ' expected a 1200 × 630 PNG');
+  const json = tags('script').find(n => attribute(n, 'type') === 'application/ld+json');
+  const data = JSON.parse(content(json));
+  check(data['@context'] === 'https://schema.org' && data['@type'] === (study ? 'Article' : 'ProfilePage') &&
+    data.url === pageUrl && data.inLanguage === lang && data.image === publicUrl(image), path + ' invalid JSON-LD page');
+  const person = study ? data.author : data.mainEntity;
+  check(person?.['@type'] === 'Person' && person.name === 'Hendrik Sommerhoff' &&
+    [linkedin, github, scholar].every(url => person.sameAs.includes(url)), path + ' invalid JSON-LD profile');
+  const papers = study ? [publications[study.id]] : Object.values(publications);
+  const citations = [data.citation].flat();
+  check(papers.every(p => citations.some(c => c?.url === p.url && c.name === p.title)), path + ' missing JSON-LD citation');
+}
+
 function cssUrls(text, path) {
   for (const match of text.matchAll(/url\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)) {
     links.push({ path, value: match[1], kind: 'css' });
@@ -230,7 +264,7 @@ function checkPublications(path, lang, nodes) {
     const study = studies.find(item => item.id === id);
     if (study) {
       check(paper.authors.startsWith('Hendrik Sommerhoff,') &&
-        attribute(anchors[1], 'href') === urlFor(lang, study), path + ' check first-author study ' + id);
+        attribute(anchors[1], 'href') === mount + urlFor(lang, study), path + ' check first-author study ' + id);
     } else check(anchors.length === 1, path + ' unexpected study link for ' + id);
   }
   const older = nodes.find(n => attribute(n, 'class') === 'older-publications');
@@ -266,13 +300,13 @@ for (const name of files) {
   if (path === home(lang)) {
     checkPublications(path, lang, nodes);
     const downloads = tags('a').filter(a => attribute(a, 'download') !== undefined);
-    check(downloads.length === 1 && attribute(downloads[0], 'href') === cvPaths[lang],
+    check(downloads.length === 1 && attribute(downloads[0], 'href') === mount + cvPaths[lang],
       path + ' expected one localized Computer Vision CV download');
     const contact = nodes.find(n => attribute(n, 'id') === 'contact');
     check(contact && [...elements(contact)].some(a => a.tagName === 'a' && attribute(a, 'href') === linkedin),
       path + ' missing LinkedIn contact');
     const demo = nodes.find(n => attribute(n, 'class') === 'renderer-link');
-    check(attribute(demo, 'href') === urlFor(lang, studies.find(item => item.id === 'rendering')),
+    check(attribute(demo, 'href') === mount + urlFor(lang, studies.find(item => item.id === 'rendering')),
       path + ' missing link from Dragon to rendering study');
     check(anchors.includes(scholar), path + ' missing Scholar profile');
     check(content(tags('body')[0]).includes('Outlier Removal'), path + ' missing Outlier Removal caption');
@@ -299,14 +333,14 @@ for (const name of files) {
   titles.add(title);
   descriptions.add(description);
 
+  checkMetadata(path, lang, study, tags, title, description);
   const canonical = tags('link').filter(n => attribute(n, 'rel') === 'canonical');
   const alternates = tags('link').filter(n => attribute(n, 'rel') === 'alternate');
-  if (canonical.length || alternates.length) {
-    const url = new URL(attribute(canonical[0], 'href') || '/', base);
-    check(canonical.length === 1 && url.origin !== base && url.pathname === path && url.protocol === 'https:', path + ' invalid canonical');
+  if (!localBuild) {
+    check(canonical.length === 1 && attribute(canonical[0], 'href') === publicUrl(path), path + ' invalid canonical');
     for (const locale of [...languages, 'x-default']) {
-      const expected = home(locale === 'x-default' ? 'en' : locale) + path.slice(home(lang).length);
-      check(alternates.some(n => attribute(n, 'hreflang') === locale && attribute(n, 'href') === url.origin + expected), path + ' missing alternate ' + locale);
+      const expected = publicUrl(urlFor(locale === 'x-default' ? 'en' : locale, study));
+      check(alternates.some(n => attribute(n, 'hreflang') === locale && attribute(n, 'href') === expected), path + ' missing alternate ' + locale);
     }
   }
   for (const node of nodes) {
@@ -344,9 +378,9 @@ for (const lang of languages) {
     check(page, 'Missing localized page ' + path);
     if (!page) continue;
     const translation = urlFor(lang === 'en' ? 'de' : 'en', item);
-    check(page.anchors.includes(translation), path + ' missing translation link ' + translation);
+    check(page.anchors.includes(mount + translation), path + ' missing translation link ' + translation);
     if (item) {
-      check(homePage?.anchors.includes(path), root + ' missing work link ' + path);
+      check(homePage?.anchors.includes(mount + path), root + ' missing work link ' + path);
       check(page.anchors.includes(publications[item.id].url), path + ' missing paper');
       if (code[item.id]) check(page.anchors.includes(code[item.id]), path + ' missing code');
       if (item.id === 'rendering') check(page.anchors.every(href => !href.includes('github.com')), path + ' should only link the paper');
@@ -357,18 +391,28 @@ for (const lang of languages) {
   check(files.includes(cvPaths[lang].slice(1)), 'Missing public CV ' + cvPaths[lang]);
 }
 
+const sitemap = readFileSync(join(directory, 'sitemap.xml'), 'utf8');
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+check(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') &&
+  locations.length === pages.size && [...pages.keys()].every(path => locations.includes(publicUrl(path))),
+  'Sitemap must list every canonical page exactly once');
+
 for (const { path, value, kind } of links) {
   const problem = path + ' → ' + value;
   check(value && value !== '#', 'Empty link ' + problem);
   if (value?.startsWith('mailto:') && kind === 'a') continue;
   if (value?.startsWith('data:') && kind === 'css') continue;
   let url;
-  try { url = new URL(value, base + path); } catch { problems.add('Invalid URL ' + problem); continue; }
+  try { url = new URL(value, base + mount + path); } catch { problems.add('Invalid URL ' + problem); continue; }
   if (url.origin !== base) {
     check(kind === 'a' && permittedLinks.has(value), 'Unexpected external link or asset ' + problem);
     continue;
   }
-  const route = decodeURIComponent(url.pathname);
+  if (!url.pathname.startsWith(mount + '/')) {
+    problems.add('Link outside deployment path ' + problem);
+    continue;
+  }
+  const route = decodeURIComponent(url.pathname.slice(mount.length));
   const file = join(directory, route, route.endsWith('/') ? 'index.html' : '');
   check(existsSync(file) && statSync(file).isFile() && statSync(file).size, 'Broken link or asset ' + problem);
   if (url.hash && !route.endsWith('.svg')) {
@@ -379,5 +423,5 @@ if (problems.size) {
   console.error([...problems].join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Verified ' + pages.size + ' pages, localized study results, bibliography, figure sources and ' + links.length + ' link, asset and ID references.');
+  console.log('Verified ' + pages.size + ' pages, sitemap, JSON-LD, sharing cards, study results, bibliography, figure sources and ' + links.length + ' link, asset and ID references.');
 }

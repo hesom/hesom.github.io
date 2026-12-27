@@ -1,8 +1,9 @@
 ---
 import { copy } from '../data/copy';
-import { contactEmail, publicOrigin } from '../data/config';
+import { contactEmail } from '../data/config';
 import { github, linkedin } from '../data/publications';
-import { urlFor, languages, type Language, type Study } from '../data/studies';
+import Metadata from '../components/Metadata.astro';
+import { sitePath, type Language, type Study } from '../data/studies';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
@@ -21,15 +22,9 @@ const description = study ? study[lang].teaser : t.description;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f9faf7" />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/mark.svg')} />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" />
-    {publicOrigin && (
-      <>
-        <link rel="canonical" href={publicOrigin + urlFor(lang, study)} />
-        {languages.map(locale => <link rel="alternate" hreflang={locale} href={publicOrigin + urlFor(locale, study)} />)}
-        <link rel="alternate" hreflang="x-default" href={publicOrigin + urlFor('en', study)} />
-      </>
-    )}
+    <Metadata {lang} {study} {title} {description} />
   </head>
   <body>
     <Header lang={lang} study={study} />

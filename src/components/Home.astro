@@ -4,7 +4,7 @@ import PublicationList from './PublicationList.astro';
 import Comparison from './Comparison.astro';
 import PaperImage from './PaperImage.astro';
 import Icon from './Icon.astro';
-import { studies, urlFor, type Language } from '../data/studies';
+import { sitePath, studies, urlFor, type Language } from '../data/studies';
 import { publications, scholar, studyVenue } from '../data/publications';
 import { workImages } from '../data/media';
 import { cvPaths } from '../data/cv';
@@ -65,7 +65,7 @@ const recentCount = 5;
         <h2 id="about-title">{t.about}</h2>
         {t.bio.map(paragraph => <p>{paragraph}</p>)}
         <p>{t.languages}</p>
-        <a class="button cv-download" download href={cvPaths[lang]}>
+        <a class="button cv-download" download href={sitePath(cvPaths[lang])}>
           <Icon name="download" size={18} /> {t.cv} (PDF)
         </a>
       </div>

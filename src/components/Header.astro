@@ -1,6 +1,6 @@
 ---
 import { copy, sections } from '../data/copy';
-import { home, languages, urlFor, type Language, type Study } from '../data/studies';
+import { home, languages, sitePath, urlFor, type Language, type Study } from '../data/studies';
 import Icon from './Icon.astro';
 interface Props { lang: Language; study?: Study }
 const { lang, study } = Astro.props;
@@ -9,7 +9,7 @@ const t = copy[lang];
 <a href="#main" class="skip">{t.skip}</a>
 <header class="wrap site-header" id="top">
   <a href={home(lang)} class="brand">
-    <img src="/mark.svg" width="36" height="36" alt="" />
+    <img src={sitePath('/mark.svg')} width="36" height="36" alt="" />
     Hendrik Sommerhoff
   </a>
   <nav aria-label={t.navigation} class="navigation">
