@@ -76,11 +76,11 @@ async function figure(key: keyof typeof figures) {
 
 export async function renderCard(lang: Language, study?: Study) {
   const text = study ? [
-    line('Dr. Hendrik Sommerhoff', body, 30, 134, 108),
+    line('Hendrik Sommerhoff', body, 30, 134, 108),
     studyTitle(study[lang].title),
     line(studyVenue(study.id)[lang] + ' · ' + publications[study.id].year, mono, 24, 64, 544, teal),
   ] : [
-    line('Dr. Hendrik', heading, 88, 60, 262),
+    line('Hendrik', heading, 88, 60, 262),
     line('Sommerhoff', heading, 88, 60, 357),
     line(lang === 'en' ? 'Machine Learning' : 'Maschinelles Lernen', body, 40, 64, 465, teal),
     line('& Computer Vision', body, 40, 64, 512, teal),

@@ -2,7 +2,7 @@ export const sections = ['work', 'about', 'publications', 'contact'] as const;
 
 export const copy = {
   en: {
-    title: 'Dr. Hendrik Sommerhoff — Machine Learning & Computer Vision',
+    title: 'Hendrik Sommerhoff — Machine Learning & Computer Vision',
     description: 'Machine learning and computer vision research by Hendrik Sommerhoff, from training neural networks for depth reconstruction to building real-time GPU renderers.',
     nav: { work: 'Work', about: 'About & CV', publications: 'Publications', contact: 'Contact' },
     skip: 'Skip to content',
@@ -10,7 +10,7 @@ export const copy = {
     menu: 'Menu',
     language: 'Language',
     top: 'Back to top',
-    nameLine: 'Dr. Hendrik',
+    nameLine: 'Hendrik',
     field: 'Machine Learning & Computer Vision',
     intro: 'I train neural networks in PyTorch to reconstruct images and depth maps. I also build GPU renderers for noisy 3D point clouds.',
     explore: 'Explore my work',
@@ -53,7 +53,7 @@ export const copy = {
     study: 'Read study',
   },
   de: {
-    title: 'Dr. Hendrik Sommerhoff — Maschinelles Lernen und Computer Vision',
+    title: 'Hendrik Sommerhoff — Maschinelles Lernen und Computer Vision',
     description: 'Hendrik Sommerhoff entwickelt Verfahren für Machine Learning und Computer Vision, von der Tiefenrekonstruktion mit neuronalen Netzen bis zum GPU-Rendering in Echtzeit.',
     nav: { work: 'Arbeiten', about: 'Über mich & CV', publications: 'Publikationen', contact: 'Kontakt' },
     skip: 'Zum Inhalt',
@@ -61,7 +61,7 @@ export const copy = {
     menu: 'Menü',
     language: 'Sprache',
     top: 'Nach oben',
-    nameLine: 'Dr. Hendrik',
+    nameLine: 'Hendrik',
     field: 'Machine Learning & Computer Vision',
     intro: 'Ich trainiere neuronale Netze in PyTorch, um Bilder und Tiefenkarten zu rekonstruieren. Für verrauschte Punktwolken entwickle ich GPU-Renderer.',
     explore: 'Meine Arbeiten',
