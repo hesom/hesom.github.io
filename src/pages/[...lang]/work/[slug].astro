@@ -1,0 +1,95 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Icon from '../../../components/Icon.astro';
+import StudyFigures from '../../../components/StudyFigures.astro';
+import { code, publications, studyVenue } from '../../../data/publications';
+import { languages, home, studies, urlFor, type Study, type Language } from '../../../data/studies';
+import { copy } from '../../../data/copy';
+import Energy from '../../../components/evidence/Energy.astro';
+import Flow from '../../../components/evidence/Flow.astro';
+import Sensors from '../../../components/evidence/Sensors.astro';
+import Rendering from '../../../components/evidence/Rendering.astro';
+import Depth from '../../../components/evidence/Depth.astro';
+import '../../../styles/study.css';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => studies.map((study, index) => ({
+    params: { lang: lang === 'en' ? undefined : lang, slug: study.slug },
+    props: { lang, study, next: studies[(index + 1) % studies.length] },
+  })));
+}
+interface Props { lang: Language; study: Study; next: Study }
+const { lang, study, next } = Astro.props;
+const t = copy[lang];
+const text = study[lang];
+const paper = publications[study.id];
+const source = code[study.id];
+const rendering = study.id === 'rendering';
+const sensors = study.id === 'sensors';
+const Evidence = { flow: Flow, sensors: Sensors, rendering: Rendering, depth: Depth, energy: Energy }[study.id];
+---
+<Page lang={lang} study={study}>
+  <article class="wrap study">
+    <header class="study-heading">
+      <div class="study-intro-links">
+        <a class="text-link" href={home(lang) + '#work'}><Icon name="back" size={18}/>{t.back}</a>
+        <span>{studyVenue(study.id)[lang]} · {paper.year}</span>
+      </div>
+      <h1>{text.title}</h1>
+      <p>{text.lead}</p>
+      <dl class="study-summary">
+        <div>
+          <dt>{study.id === 'energy' ? t.approach : t.contribution}</dt>
+          <dd>{text.contribution}</dd>
+        </div>
+        <div>
+          <dt>{t.outcome}</dt>
+          <dd>{text.outcome}</dd>
+        </div>
+      </dl>
+      <nav class="study-index" aria-label={t.sections}>
+        {rendering && <a href="#table">Table</a>}
+        {sensors && <a href="#figure">{lang === 'de' ? 'Simulation' : 'Simulator'}</a>}
+        <a href="#method">{t.method}</a>
+        <a href="#results">{t.results}</a>
+        {rendering && <a href="#memorial">Memorial</a>}
+        {rendering && <a href="#dragon">Dragon</a>}
+        <a href={paper.url}>{t.paper} <Icon name="external" size={15} /></a>
+        {source && <a href={source}>{t.code} <Icon name="external" size={15} /></a>}
+      </nav>
+    </header>
+    {sensors && <StudyFigures {lang} {study} part="further" />}
+    <StudyFigures {lang} {study} />
+    <div class:list={['study-grid', { 'flow-grid': study.id === 'flow' }]}>
+      <section class="study-part" id="method">
+        <h2>{text.method.heading}</h2>
+        {text.method.paragraphs.map(p => <p>{p}</p>)}
+      </section>
+      <section class="evidence" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">{text.results}</h2>
+        <Evidence lang={lang} />
+      </section>
+      <section class="study-part discussion">
+        <h2>{text.discussion.heading}</h2>
+        {text.discussion.paragraphs.map(p => <p>{p}</p>)}
+      </section>
+    </div>
+    {text.memorial && <StudyFigures {lang} {study} part="memorial" />}
+    {text.further && !sensors && <StudyFigures {lang} {study} part="further" />}
+    <section class="study-paper" id="paper">
+      <h2>{t.paper}</h2>
+      <div>
+        <a class="paper-link" href={paper.url} lang="en">{paper.title} <Icon name="external" size={19} /></a>
+        <p>{paper.authors}</p>
+        <p>{paper.venue[lang]}, {paper.year}</p>
+        {source && <a class="text-link" href={source}>{t.code} <Icon name="external" size={16}/></a>}
+      </div>
+    </section>
+    <a class="next-study" href={urlFor(lang, next)}>
+      <span>{t.next}</span>
+      <span>{next[lang].title}</span>
+      <Icon name="arrow" size={29} />
+    </a>
+    <a class="text-link study-contact" href={home(lang) + '#contact'}>{t.touch} <Icon name="arrow" size={18}/></a>
+  </article>
+</Page>

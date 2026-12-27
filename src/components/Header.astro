@@ -1,0 +1,61 @@
+---
+import { copy, sections } from '../data/copy';
+import { home, languages, urlFor, type Language, type Study } from '../data/studies';
+import Icon from './Icon.astro';
+interface Props { lang: Language; study?: Study }
+const { lang, study } = Astro.props;
+const t = copy[lang];
+---
+<a href="#main" class="skip">{t.skip}</a>
+<header class="wrap site-header" id="top">
+  <a href={home(lang)} class="brand">
+    <img src="/mark.svg" width="36" height="36" alt="" />
+    Hendrik Sommerhoff
+  </a>
+  <nav aria-label={t.navigation} class="navigation">
+    <button class="menu-button" aria-expanded="false" aria-controls="sections" type="button" aria-label={t.menu} hidden>
+      <Icon name="menu" size={23} /><Icon name="close" size={23} />
+    </button>
+    <ul class="section-links" id="sections">
+      {sections.map((key) => (
+        <li><a href={home(lang) + '#' + key} class:list={{ active: !!study && key === 'work' }}>{t.nav[key]}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <nav aria-label={t.language} class="language">
+    {languages.map((locale) => locale === lang
+      ? <span lang={locale} aria-current="page">{locale.toUpperCase()}</span>
+      : <a data-translation href={urlFor(locale, study)} lang={locale} aria-label={locale === 'de' ? 'DE – Deutsch' : 'EN – English'}>{locale.toUpperCase()}</a>
+    )}
+  </nav>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const button = header.querySelector<HTMLButtonElement>('.menu-button')!;
+  const menu = header.querySelector<HTMLElement>('.navigation')!;
+  const toggle = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+  button.hidden = false;
+  button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    const target = event.target as Element;
+    if (!menu.contains(target) || target.closest('a')) toggle(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target as Node)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      toggle(false);
+      button.focus();
+    }
+  });
+
+  // Translated pages share fragment identifiers. Leave unrelated fragments out.
+  const language = header.querySelector<HTMLAnchorElement>('[data-translation]')!;
+  function syncSection() {
+    const id = location.hash.slice(1);
+    language.hash = id && document.getElementById(id) ? id : '';
+  }
+  syncSection();
+  window.addEventListener('hashchange', syncSection);
+</script>

@@ -1,0 +1,23 @@
+---
+import PairChart from './PairChart.astro';
+import { sensorScores } from '../../data/measurements';
+import { references } from '../../data/publications';
+import type { Language } from '../../data/studies';
+import Icon from '../Icon.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const entries = sensorScores.map(({size, uniform, curvilinear, rectangular}) => ({
+  title: size + (de ? ' Pixel' : ' pixels'),
+  values: [uniform, curvilinear, rectangular],
+}));
+const labels = de ? ['Gleichmäßig', 'Gekrümmt', 'Rechteckig'] : ['Uniform', 'Curvilinear', 'Rectangular'];
+---
+<p>{de
+  ? 'Die Balken zeigen, um wie viele Prozentpunkte die mIoU gegenüber dem gleichmäßigen Raster steigt. Die Skala bleibt für alle drei Auflösungen gleich.'
+  : 'The bars show the gain in mIoU over the uniform grid, in percentage points. All three resolutions use the same scale.'}</p>
+<PairChart {lang} {entries} {labels} initial={1} metric="mIoU" control={de ? 'Sensorauflösung' : 'Sensor resolution'} />
+<p class="source-note">{de
+  ? 'Die Mean Intersection over Union (mIoU) misst, wie gut sich Vorhersage und Annotation im Mittel über alle Klassen decken. Höhere Werte sind besser.'
+  : 'Mean intersection over union (mIoU) measures the overlap between predicted and labelled regions, averaged across classes. Higher is better.'}</p>
+<a class="text-link source-link" href={references.sensorTable}>{de ? 'Tabelle 3.3 der Dissertation (PDF)' : 'Dissertation table 3.3 (PDF)'} <Icon name="external" size={16}/></a>

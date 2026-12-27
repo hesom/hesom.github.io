@@ -1,0 +1,34 @@
+---
+import { studies, urlFor, type Language } from '../data/studies';
+import { publications } from '../data/publications';
+import { copy } from '../data/copy';
+import Icon from './Icon.astro';
+
+interface Props { lang: Language; offset?: number; limit?: number }
+const { lang, offset = 0, limit } = Astro.props;
+const t = copy[lang];
+const entries = Object.entries(publications).slice(offset, limit === undefined ? undefined : offset + limit);
+---
+<ol class="publication-list" start={offset + 1}>
+  {entries.map(([id, paper]) => {
+    const study = studies.find(item => item.id === id);
+    const [before, after] = paper.authors.split('Hendrik Sommerhoff');
+    return (
+      <li class="citation" id={'publication-' + id}>
+        <span class="years">{paper.year}</span>
+        <div>
+          <h3 lang="en"><a href={paper.url}>{paper.title} <Icon name="external" size={17} /></a></h3>
+          <p>{before}<strong>Hendrik Sommerhoff</strong>{after}</p>
+        </div>
+        <div class="journal">
+          <span>{paper.venue[lang]}</span>
+          {study && (
+            <a class="text-link" href={urlFor(lang, study)}>
+              {t.study}<span class="sr-only"> · {study[lang].title}</span> <Icon name="arrow" size={16} />
+            </a>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>

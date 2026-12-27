@@ -1,0 +1,163 @@
+---
+import type { Language } from '../../data/studies';
+import Icon from '../Icon.astro';
+interface Props {
+  lang: Language;
+  entries: { title: string; values: number[] }[];
+  labels: string[];
+  initial: number;
+  control: string;
+  metric: 'mIoU' | 'RMSE';
+}
+const { lang, entries, labels, initial, control, metric } = Astro.props;
+const de = lang === 'de';
+const showGain = metric === 'mIoU';
+const suffix = showGain ? (de ? ' %' : '%') : ' cm';
+const format = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ticks = showGain ? [0, 1, 2, 3, 4] : [0, 2.5, 5];
+const max = ticks[ticks.length - 1];
+const charts = entries.map(({title, values}) => {
+  const best = showGain ? Math.max(...values) : Math.min(...values);
+  const rows = values.map((value, i) => {
+    // Work in hundredths of a percentage point, the precision of the published scores.
+    const length = showGain ? (Math.round(value * 100) - Math.round(values[0] * 100)) / 100 : value;
+    if (length < 0 || length > max) throw new Error('Value outside chart scale for ' + title);
+    return {
+      label: labels[i], score: format.format(value) + suffix, best: value === best,
+      width: length / max * 100 + '%',
+      gain: (length > 0 ? '+' : '') + format.format(length),
+    };
+  });
+  return { title, rows };
+});
+---
+<div class:list={['comparison', { gains: showGain }]}>
+  <label class="picker" hidden>
+    <span>{control}</span>
+    <span class="select-box">
+      <select>
+        {entries.map(({title}, i) => <option value={i} selected={i === initial}>{title}</option>)}
+      </select>
+      <Icon name="chevron" size={18} />
+    </span>
+  </label>
+  <div class="pair-views" aria-live="polite" aria-atomic="true">
+    {charts.map(({title, rows}) => (
+      <div class="pair">
+        <table>
+          <caption>{title} · {metric}</caption>
+          {showGain && (
+            <thead>
+              <tr>
+                <th scope="col">Layout</th>
+                <th scope="col">mIoU</th>
+                <th scope="col">{de ? 'Zuwachs' : 'Gain'} <span class="sr-only">{de ? 'in Prozentpunkten' : 'in percentage points'}</span></th>
+              </tr>
+            </thead>
+          )}
+          <tbody>
+            {rows.map(({label, score, best, gain, width}, i) => (
+              <tr class:list={{ best, baseline: showGain && i === 0 }}>
+                <th scope="row">{label}</th>
+                <td>
+                  {best ? <strong>{score}</strong> : score}
+                  {(!showGain || i > 0) && <span class="track" aria-hidden="true"><span style={{ width }}></span></span>}
+                </td>
+                {showGain && <td>{best ? <strong>{gain}</strong> : gain}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="scale" aria-hidden="true">
+          {ticks.map(tick => <span>{tick.toLocaleString(lang)}{!showGain && tick > 0 && suffix}</span>)}
+        </div>
+        {showGain && <p class="axis-label">{de ? 'Zuwachs in Prozentpunkten' : 'Gain in percentage points'}</p>}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  // With scripts off the same tables remain available, one per setting.
+  for (const chart of document.querySelectorAll<HTMLElement>('.comparison')) {
+    const picker = chart.querySelector<HTMLLabelElement>('.picker')!;
+    const select = picker.querySelector('select')!;
+    const views = chart.querySelectorAll<HTMLElement>('.pair');
+    const sync = () => views.forEach((view, i) => view.hidden = select.selectedIndex !== i);
+    sync();
+    picker.hidden = false;
+    select.addEventListener('change', sync);
+    window.addEventListener('pageshow', sync);
+  }
+</script>
+
+<style>
+  .comparison { margin-block: 1.65rem; }
+  .picker { display: grid; gap: .45rem; color: var(--text); font-weight: 550; font-size: .92rem; }
+  .select-box { position: relative; }
+  .select-box :global(svg) {
+    position: absolute;
+    top: 50%;
+    right: .85rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--teal);
+  }
+  select {
+    appearance: none;
+    width: 100%;
+    font-size: 1.02rem;
+    padding: .8rem 2.45rem .8rem .85rem;
+    font-weight: 520;
+    line-height: 1.25;
+    background: var(--paper);
+    border: 1px solid #7d918a;
+    border-radius: 4px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pair { margin-top: 1.55rem; }
+  table { width: 100%; border-spacing: 0; }
+  caption { text-align: left; font-weight: 575; margin-bottom: .85rem; }
+  .picker:not([hidden]) + .pair-views caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tr { position: relative; }
+  th, td { padding: .125rem 0 1.25rem; vertical-align: bottom; color: var(--ink); }
+  tbody tr + tr > * { padding-top: 1.15rem; }
+  th { text-align: left; font-weight: 480; padding-right: .55rem; }
+  td { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .track { position: absolute; left: 0; right: 0; height: 10px; bottom: 0; background: #d3ded7; }
+  .track span { display: block; height: 100%; background: #657d75; }
+  .best .track span { background: var(--teal); }
+  td strong { color: var(--teal-dark); }
+  .scale { display: flex; justify-content: space-between; font: .78rem var(--mono); color: var(--secondary); margin-top: .5rem; }
+  .gains thead th { font-size: .9rem; color: var(--secondary); font-weight: 540; padding-bottom: .55rem; border-bottom: var(--rule); }
+  .gains thead th:not(:first-child) { text-align: right; padding-right: 0; }
+  .gains tbody td { padding-left: .5rem; }
+  .baseline th, .baseline td { padding-block: .7rem .45rem; }
+  .baseline td:last-child { color: var(--secondary); }
+  .gains .track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #eaf1ec calc(25% - 1px) 25%);
+  }
+  .axis-label { text-align: center; margin-top: .3rem; font-size: .86rem; color: var(--secondary); }
+  @media (max-width: 470px) {
+    select, td, th { font-size: .9rem; }
+  }
+  @media (forced-colors: active) {
+    select { appearance: auto; }
+    .select-box :global(svg) { display: none; }
+  }
+  @media print {
+    .picker { display: none; }
+    .pair[hidden] { display: block !important; }
+    .picker:not([hidden]) + .pair-views caption { position: static; clip-path: none; width: auto; height: auto; }
+  }
+</style>

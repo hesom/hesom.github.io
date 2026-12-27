@@ -1,0 +1,43 @@
+---
+import { houseScores } from '../../data/measurements';
+import { references } from '../../data/publications';
+import type { Language } from '../../data/studies';
+import Icon from '../Icon.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tasks = ['deblur', 'upscale'] as const;
+const best = tasks.map(task => Math.max(...houseScores.map(row => row[task])));
+---
+<p>{de
+  ? 'Wir haben für beide Aufgaben dasselbe Testbild und die Variante prox verwendet. Der Faktor β bestimmt, bei welcher Abweichung von der Messung die Iteration endet.'
+  : 'These are two experiments on the same test image using the prox update. The factor β sets the discrepancy at which the iteration stops.'}</p>
+<table>
+  <caption>{de ? 'PSNR in dB für House' : 'PSNR in dB for House'}</caption>
+  <thead><tr><th scope="col">β</th><th scope="col">Deblurring</th><th scope="col">4× Super-Resolution</th></tr></thead>
+  <tbody>
+    {houseScores.map(row => (
+      <tr>
+        <th scope="row">{row.beta.toLocaleString(lang)}</th>
+        {tasks.map((task, i) => (
+          <td>{row[task] === best[i] ? <strong>{number.format(row[task])}</strong> : number.format(row[task])}</td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p>{de
+  ? 'Eine kleinere Schwelle lässt das Verfahren länger laufen. Bei House steigt der PSNR-Wert beim Deblurring stärker als bei der Super-Resolution. Die Werte beziehen sich auf dieses eine Bild.'
+  : 'A lower threshold lets the iteration run longer. For House, the increase in PSNR is larger for deblurring than for super-resolution. These values are for one image.'}</p>
+<a class="text-link source-link" href={references.energyTables}>{de ? 'Tabellen 5.1 und 5.2 der Dissertation (PDF)' : 'Dissertation tables 5.1 and 5.2 (PDF)'} <Icon name="external" size={16}/></a>
+<style>
+  table { width: 100%; margin-block: 1.65rem; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 570; }
+  td, th { text-align: right; padding: .8rem 0 .8rem .7rem; border-bottom: var(--rule); font-weight: 400; }
+  th:first-child { padding-left: 0; text-align: left; }
+  thead th { font-size: .92rem; color: var(--secondary); }
+  tbody th, td { font-family: var(--mono); color: var(--text); }
+  td strong { color: var(--teal-dark); }
+  a { margin-top: 1rem; }
+</style>

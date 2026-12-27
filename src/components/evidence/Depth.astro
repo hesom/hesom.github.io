@@ -1,0 +1,23 @@
+---
+import PairChart from './PairChart.astro';
+import { depthScores, tasks } from '../../data/measurements';
+import type { Language } from '../../data/studies';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const entries = depthScores.map(({network, task, initial, refined}) => ({
+  title: network + ' · ' + tasks[task][lang],
+  values: [initial, refined],
+}));
+const labels = de ? ['Nur Backbone', 'Mit Refinement'] : ['Backbone alone', 'With refinement'];
+---
+<p>{de
+  ? 'Die Balken zeigen den mittleren Tiefenfehler auf 654 Testbildern mit und ohne Refinement. Der Backbone bleibt jeweils gleich.'
+  : 'Each pair shows the mean depth error across 654 test images for the same network with and without refinement.'}</p>
+<PairChart {lang} {entries} {labels} initial={3} control={de ? 'Backbone und Aufgabe' : 'Backbone and task'} metric="RMSE" />
+<p>{de
+  ? 'Bei der Super-Resolution nutzt DLapSRN nur das Tiefenbild. DKN verwendet zusätzlich ein RGB-Bild.'
+  : 'For super-resolution, DLapSRN uses only the depth map. DKN also uses an RGB image.'}</p>
+<p class="source-note">{de
+  ? 'Tabelle 2 zeigt den mittleren RMSE in Zentimetern über alle Testbilder. Kleinere Werte sind besser.'
+  : 'Table 2 of the paper. Root mean square error (RMSE) in centimetres, averaged over test images. Lower is better.'}</p>

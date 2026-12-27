@@ -1,0 +1,222 @@
+---
+import { comparisons, type ComparisonId } from '../data/media';
+import { studies, urlFor, type Language } from '../data/studies';
+import FigureLink from './FigureLink.astro';
+import PaperImage from './PaperImage.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Language; id: ComparisonId }
+const { lang, id } = Astro.props;
+const pair = comparisons[id];
+const hero = id === 'dragon';
+const [left, right] = pair.frames;
+const renderer = studies.find(study => study.id === 'rendering')!;
+if (left.file.width !== right.file.width || left.file.height !== right.file.height || left.file.src === right.file.src) {
+  throw new Error('Expected two distinct, aligned panels of identical size for ' + id);
+}
+const de = lang === 'de';
+const divider = de ? 'Trennlinie verschieben' : 'Move divider';
+const title = hero ? 'Outlier Removal · ' + pair.title[lang] : pair.title[lang];
+---
+<figure class:list={['paper-pair', { 'hero-pair': hero }]} aria-label={title}>
+  <div class:list={['comparison-space', { 'with-key': pair.scale }]}>
+    <div>
+      {!hero && <div class="names"><span>{left.label[lang]}</span><span>{right.label[lang]}</span></div>}
+      <div class="stage">
+        {pair.frames.map(({file, label, alt}) => (
+          <div class="published-panel">
+            <PaperImage src={file} alt={alt[lang]} priority={hero} />
+            {hero && <span class="panel-label">{label[lang]}</span>}
+          </div>
+        ))}
+        <div class="slide-tools">
+          <input type="range" min="0" max="100" step="1" value="50" hidden autocomplete="off"
+            aria-label={divider + ' · ' + title} aria-describedby={id + '-guide'}
+            data-left={left.label[lang]} data-right={right.label[lang]} />
+          <span class="divider" aria-hidden="true"><span><Icon name="compare" size={23} /></span></span>
+          <span class="sr-only" id={id + '-guide'}>
+            {de ? 'Links' : 'Left'} {left.label[lang]}. {de ? 'Rechts' : 'Right'} {right.label[lang]}.
+            {de ? 'Mit den Pfeiltasten vergleichen.' : 'Use the arrow keys to compare.'}
+          </span>
+        </div>
+      </div>
+    </div>
+    {pair.scale && <div class="key"><PaperImage src={pair.scale.file} alt="" /></div>}
+  </div>
+  <figcaption>
+    {hero && (
+      <p class="dragon-note">
+        <strong lang="en">Outlier Removal</strong>
+        {de
+          ? ' · Bei höherer Schwelle T verdecken weniger Ausreißer den Stanford Dragon.'
+          : ' · Raising the threshold T hides more stray points around the Stanford Dragon.'}
+        <span class="drag-hint">{de ? 'Zum Vergleich die Linie verschieben.' : 'Drag to compare.'}</span>
+      </p>
+    )}
+    {hero ? (
+      <a class="renderer-link" href={urlFor(lang, renderer)}>
+        {de ? 'So funktioniert der Renderer' : 'How the renderer works'} <Icon name="arrow" size={17} />
+      </a>
+    ) : <span>{pair.title[lang]}</span>}
+    <FigureLink {lang} id={pair.source} />
+    {pair.scale && <span class="scale-guide">{pair.scale.caption[lang]}</span>}
+  </figcaption>
+</figure>
+
+<script>
+  // CSS already shows the two halves. Only enable the handle when it can move.
+  for (const figure of document.querySelectorAll<HTMLElement>('.paper-pair')) {
+    const tools = figure.querySelector<HTMLElement>('.slide-tools')!;
+    const range = tools.querySelector('input')!;
+    const labels = figure.querySelectorAll<HTMLElement>('.panel-label');
+    const fitLabels = () => {
+      const position = tools.clientWidth * range.valueAsNumber / 100;
+      labels.forEach((label, index) => {
+        const room = index === 0 ? position : tools.clientWidth - position;
+        label.style.visibility = room >= label.offsetWidth + 16 ? '' : 'hidden';
+      });
+    };
+    const update = () => {
+      const percent = range.valueAsNumber;
+      figure.style.setProperty('--divide', percent + '%');
+      range.setAttribute('aria-valuetext', range.dataset.left + ' ' + percent + '%, ' + range.dataset.right + ' ' + (100 - percent) + '%');
+      if (labels.length) fitLabels();
+    };
+    range.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    range.hidden = false;
+    update();
+    if (labels.length) new ResizeObserver(fitLabels).observe(tools);
+  }
+</script>
+
+<style>
+  .paper-pair {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    align-self: center;
+    --divide: 50%;
+  }
+  .hero-pair { max-width: 530px; justify-self: end; }
+  .with-key {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12.25%;
+    gap: .4rem;
+    align-items: end;
+  }
+  .key :global(img), .published-panel :global(img) { width: 100%; height: auto; }
+  .names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: .65rem;
+    color: var(--text);
+    font-weight: 550;
+    align-items: end;
+  }
+  .names span:last-child { text-align: right; }
+  .stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .published-panel:nth-child(2) {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--divide));
+  }
+  .panel-label {
+    position: absolute;
+    inset: 12px auto auto 12px;
+    font: .86rem/1.5 var(--mono);
+    color: white;
+    background: #000c;
+    padding: .23rem .55rem;
+    border-radius: 3px;
+  }
+  .published-panel:nth-child(2) .panel-label { left: auto; right: 12px; }
+  .slide-tools { position: absolute; inset: 0; }
+  input[type=range] {
+    position: absolute;
+    top: 0;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    appearance: none;
+    z-index: 1;
+  }
+  input[type=range]::-webkit-slider-thumb { width: 40px; height: 40px; appearance: none; }
+  input[type=range]::-moz-range-thumb { width: 40px; height: 40px; border: 0; }
+  .divider {
+    position: absolute;
+    background: white;
+    width: 2px;
+    left: var(--divide);
+    top: 0;
+    bottom: 0;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 24%);
+    pointer-events: none;
+  }
+  .divider > span {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--ink);
+    background: white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    outline: 1px solid rgb(0 0 0 / 24%);
+  }
+  input[hidden] + .divider > span, input[hidden] ~ .sr-only { display: none; }
+  .stage:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 5px; }
+  input:is(:focus-visible, :active, :hover) + .divider > span { color: white; background: var(--teal); outline: 2px solid white; }
+  figcaption {
+    position: relative;
+    color: var(--secondary);
+    font-size: .86rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: .85rem;
+    margin-top: .45rem;
+  }
+  .scale-guide { grid-column: 1 / -1; margin-top: .25rem; font-size: 1rem; line-height: 1.5; color: var(--text); }
+  .dragon-note { grid-column: 1 / -1; line-height: 1.55; color: var(--secondary); margin-top: .3rem; }
+  .dragon-note strong { font-weight: 600; color: var(--ink); }
+  .drag-hint { margin-left: .3em; }
+  .hero-pair:has(input[hidden]) .drag-hint { display: none; }
+  .renderer-link { display: inline-flex; width: fit-content; align-items: center; gap: .45rem; color: var(--teal); min-height: 36px; font-weight: 570; }
+  .renderer-link:hover { text-decoration: underline; }
+  @media (max-width: 1040px) {
+    .divider > span { width: 35px; height: 35px; }
+  }
+  @media (max-width: 760px) {
+    .hero-pair { margin: 2.45rem auto 0; }
+    .panel-label { left: 7px; top: 7px; }
+    .published-panel:nth-child(2) .panel-label { right: 7px; }
+  }
+  @media (max-width: 460px) {
+    .names { font-size: .86rem; }
+    .hero-pair figcaption { font-size: .82rem; }
+  }
+  @media (forced-colors: active) {
+    .divider { background: Highlight; }
+    .divider > span { background: Canvas; color: CanvasText; outline: 2px solid Highlight; }
+  }
+  @media print {
+    .divider > span { display: none; }
+  }
+</style>

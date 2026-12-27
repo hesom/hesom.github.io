@@ -1,0 +1,136 @@
+---
+import { energyPlot, thresholds } from '../data/media';
+import type { Language, Study } from '../data/studies';
+import Comparison from './Comparison.astro';
+import PaperImage from './PaperImage.astro';
+import FigureLink from './FigureLink.astro';
+import SensorPipeline from './SensorPipeline.astro';
+
+interface Props { lang: Language; study: Study; part?: 'figure' | 'memorial' | 'further' }
+const { lang, study, part = 'figure' } = Astro.props;
+const { id } = study;
+const de = lang === 'de';
+const section = study[lang][part];
+const scene = id === 'rendering';
+const isTable = id === 'rendering' && part === 'figure';
+const isDragon = id === 'rendering' && part === 'further';
+const anchor = scene
+  ? { figure: 'table', memorial: 'memorial', further: 'dragon' }[part]
+  : part === 'further' ? 'more-images' : 'figure';
+// Keep links to the earlier figure and threshold sections working.
+const headingId = isTable ? 'figure' : isDragon ? 'more-images' : anchor + '-title';
+---
+{id === 'sensors' && part === 'figure' ? (
+  <SensorPipeline {lang} section={study[lang].figure} />
+) : section && (
+  <section class:list={['study-plate', { 'scene-plate': scene }]} id={anchor} aria-labelledby={headingId}>
+    <h2 id={headingId}>{section.heading}</h2>
+    {scene && <p>{section.paragraphs[0]}</p>}
+    {id === 'rendering' && !isDragon ? (
+      <fieldset class="scene">
+        <legend class="sr-only">{isTable ? 'Table' : 'Memorial'} · {de ? 'Darstellung auswählen' : 'Choose view'}</legend>
+        <label><input type="radio" name={anchor + '-view'} value="color" checked />{de ? 'Farbe' : 'Color'}</label>
+        <label><input type="radio" name={anchor + '-view'} value={isTable ? 'error' : 'depth'} />
+          {isTable ? (de ? 'Tiefenfehler' : 'Depth error') : (de ? 'Tiefe' : 'Depth')}
+        </label>
+        <div class="color-view"><Comparison {lang} id={isTable ? 'tableScene' : 'rendering'} /></div>
+        <div class="depth-view"><Comparison {lang} id={isTable ? 'tableError' : 'memorialDepth'} /></div>
+      </fieldset>
+    ) : id === 'rendering' ? (
+      <div class="sequence">
+        <div class="frames">
+          {thresholds.map(({file, label, alt}) => (
+            <figure>
+              <PaperImage src={file} alt={alt[lang]} />
+              <figcaption>{label[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <FigureLink {lang} id="dragon" />
+      </div>
+    ) : id === 'energy' ? (
+      <figure class="energy-plot">
+        <PaperImage src={energyPlot.file} alt={energyPlot.alt[lang]} />
+        <figcaption>
+          <span>{de ? 'PSNR beim Deblurring' : 'PSNR during deblurring'}</span>
+          <FigureLink {lang} id="energy" />
+        </figcaption>
+      </figure>
+    ) : (
+      <div class:list={['primary-view', id]}>
+        <Comparison {lang} {id} />
+      </div>
+    )}
+    <div class="explanation">
+      {section.paragraphs.slice(scene ? 1 : 0).map(p => <p>{p}</p>)}
+    </div>
+  </section>
+)}
+
+<script>
+  // Both views show the same camera pose. Keep their dividing lines registered.
+  for (const scene of document.querySelectorAll<HTMLFieldSetElement>('.scene')) {
+    const dividers = scene.querySelectorAll<HTMLInputElement>('input[type=range]');
+    scene.addEventListener('input', ({ target }) => {
+      if (!(target instanceof HTMLInputElement) || target.type !== 'range') return;
+      for (const other of dividers) {
+        if (other === target) continue;
+        other.value = target.value;
+        // Update the hidden comparison without bubbling back to the fieldset.
+        other.dispatchEvent(new Event('input'));
+      }
+    });
+  }
+</script>
+
+<style>
+  .study-plate {
+    border-top: var(--rule);
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    column-gap: 7%;
+    row-gap: 1rem;
+    align-items: start;
+    padding-block: clamp(2.5rem, 4.5vw, 4.2rem);
+  }
+  .explanation { max-width: 64ch; }
+  .study-plate h2 { font-size: clamp(1.62rem, 2.08vw, 2rem); }
+  .study-plate p { line-height: 1.64; font-size: clamp(1.065rem, 1.29vw, 1.2rem); letter-spacing: -.006em; }
+  .explanation p + p { margin-top: 1rem; }
+
+  @media (min-width: 901px) {
+    .study-plate { grid-template-rows: auto 1fr; }
+    .study-plate > :is(.primary-view, .energy-plot) { grid-column: 2; grid-row: 1 / 3; }
+    .scene-plate { grid-template-rows: auto auto 1fr; }
+    .scene-plate > :is(.scene, .sequence) { grid-column: 2; grid-row: 1 / 4; }
+  }
+  .primary-view { min-width: 0; align-self: center; }
+  .primary-view.flow { max-width: 490px; justify-self: center; width: 100%; }
+  .scene { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .scene label { display: inline-flex; gap: .45rem; align-items: center; min-height: 42px; margin-right: 1.35rem; cursor: pointer; }
+  .scene input { width: 1rem; height: 1rem; margin: 0; }
+  .scene > div { padding-top: .55rem; }
+  .scene:has([value="color"]:checked) .depth-view,
+  .scene:has(:is([value="error"], [value="depth"]):checked) .color-view { display: none; }
+  .sequence { display: grid; justify-items: end; gap: .25rem; }
+  .frames { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem .8rem; }
+  .frames :global(img), .energy-plot :global(img) { width: 100%; height: auto; }
+  .energy-plot { background: white; padding: 1rem 1rem 0; }
+  .frames figcaption { margin-top: .5rem; font: .86rem/1.5 var(--mono); color: var(--secondary); }
+  .energy-plot figcaption { border-top: var(--rule); padding-block: .25rem; display: flex; align-items: baseline; justify-content: space-between; font-size: .86rem; color: var(--secondary); margin-top: .45rem; }
+  @media (max-width: 1080px) {
+    .study-plate { column-gap: 4%; }
+  }
+  @media (max-width: 900px) {
+    .study-plate { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .explanation { max-width: 68ch; }
+  }
+  @media (max-width: 580px) {
+    .frames { gap: .9rem .5rem; }
+    .study-plate p { line-height: 1.58; }
+  }
+  @media print {
+    .scene > div { display: block !important; }
+    .scene label { display: none; }
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+import { flowBest, flowScores, tasks } from '../../data/measurements';
+import { references } from '../../data/publications';
+import type { Language } from '../../data/studies';
+import Icon from '../Icon.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const metrics = ['psnr', 'ssim'] as const;
+const datasets = [...new Set(flowScores.map(row => row.dataset))];
+const count = (metric: typeof metrics[number], dataset?: string) => {
+  const cases = flowScores.filter(row => !dataset || row.dataset === dataset);
+  return flowBest(metric, cases) + of + cases.length;
+};
+const of = de ? ' von ' : ' of ';
+const number = (metric: typeof metrics[number], value: number) => {
+  const decimals = metric === 'ssim' ? 3 : 2;
+  return new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+};
+---
+<p>{de
+  ? 'Wir haben pro Datensatz 100 Bilder getestet. Die Tabelle zeigt, bei wie vielen Aufgaben FlowADMM den höchsten Wert aller verglichenen Verfahren erreicht hat.'
+  : 'We tested 100 images per dataset. The counts show how often FlowADMM had the highest score among the methods compared.'}</p>
+<table class="totals">
+  <caption class="sr-only">{de ? 'Anzahl der Bestwerte von FlowADMM' : 'Number of highest scores for FlowADMM'}</caption>
+  <thead>
+    <tr>
+      <th scope="col">{de ? 'Metrik' : 'Metric'}</th>
+      {datasets.map(dataset => <th scope="col">{dataset}</th>)}
+      <th scope="col">{de ? 'Gesamt' : 'Overall'}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {metrics.map(metric => (
+      <tr>
+        <th scope="row">{metric.toUpperCase()}</th>
+        {datasets.map(dataset => <td>{count(metric, dataset)}</td>)}
+        <td><strong>{count(metric)}</strong></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<details class="score-detail">
+  <summary>{de ? 'Einzelwerte vergleichen' : 'Compare individual scores'} <Icon name="chevron" size={18}/></summary>
+  <p>{de ? 'Der höhere Wert ist fett markiert. Rechts steht für jede Aufgabe das beste Vergleichsverfahren. Bei Gleichstand sind beide genannt.' : 'The higher score is in bold. The last column names the best other method for each task, including both methods in a tie.'}</p>
+  <fieldset>
+    <legend class="sr-only">{de ? 'Maß wählen' : 'Choose metric'}</legend>
+    {metrics.map((metric, i) => (
+      <label><input type="radio" name="metric" value={metric} checked={i === 0} />{metric === 'psnr' ? 'PSNR (dB)' : 'SSIM'}</label>
+    ))}
+    {metrics.map((metric) => (
+      <div class={metric}>
+        {datasets.map(dataset => (
+          <table>
+            <caption>{dataset} · {metric === 'psnr' ? 'PSNR (dB)' : 'SSIM'}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{de ? 'Aufgabe' : 'Task'}</th>
+                <th scope="col">FlowADMM</th>
+                <th scope="col">{de ? 'Vergleich' : 'Best other'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {flowScores.filter(row => row.dataset === dataset).map(row => (
+                <tr>
+                  <th scope="row">{tasks[row.task][lang]}</th>
+                  {row[metric].map((value, i, pair) => (
+                    <td>
+                      <span>{value >= pair[1-i] ? <strong>{number(metric, value)}</strong> : number(metric, value)}</span>
+                      {i === 1 && row.other[metric].map(method => <small>{method}</small>)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+    ))}
+  </fieldset>
+</details>
+<p class="metric-note">{de
+  ? 'PSNR hängt vom mittleren quadratischen Pixelfehler ab und wird in Dezibel angegeben. SSIM vergleicht Helligkeit, Kontrast und lokale Bildstruktur. Bei beiden Metriken sind höhere Werte besser.'
+  : 'Peak signal-to-noise ratio (PSNR) measures pixel fidelity in decibels. Structural similarity (SSIM) compares brightness, contrast and local structure. Higher is better for both.'}</p>
+<a class="text-link source-link" href={references.flowTables}>{de ? 'Tabellen 1 und 2' : 'Tables 1 and 2'} <Icon name="external" size={16}/></a>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  .totals { margin: 1.65rem 0 1.1rem; }
+  th, td { padding: .8rem 0; border-bottom: var(--rule); text-align: right; }
+  th { font-weight: 540; }
+  thead th { font-size: .92rem; color: var(--secondary); }
+  th:first-child { text-align: left; }
+  td { font-family: var(--mono); color: var(--teal-dark); white-space: nowrap; }
+  .totals td:not(:last-child) { color: var(--text); }
+  .score-detail { border-top: var(--rule); border-bottom: var(--rule); margin: 1.35rem 0; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .87rem 0;
+    color: var(--teal);
+    font-weight: 570;
+    cursor: pointer;
+    gap: 1rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  fieldset { border: 0; padding: 0; margin: .8rem 0 1rem; min-width: 0; }
+  label { display: inline-flex; gap: .45rem; align-items: center; min-height: 42px; margin-right: 1.35rem; cursor: pointer; }
+  label input { margin: 0; width: 1rem; height: 1rem; }
+  fieldset:has([value="psnr"]:checked) .ssim, fieldset:has([value="ssim"]:checked) .psnr { display: none; }
+  fieldset caption { text-align: left; font-weight: 610; margin: 1.22rem 0 .4rem; }
+  fieldset td, fieldset th { font: 400 .93rem/1.35 "DM Sans", sans-serif; font-variant-numeric: tabular-nums; padding-block: .52rem; vertical-align: baseline; }
+  fieldset small { display: block; color: var(--secondary); font-size: .82rem; margin-top: .12rem; }
+  fieldset tr:last-child > * { border: none; }
+  .score-detail strong { font-weight: 740; color: var(--teal-dark); }
+  .metric-note, .score-detail p { font-size: .95rem; }
+  .metric-note { margin-bottom: .95rem; }
+  @media (max-width: 540px) {
+    .totals th, .totals td { font-size: .81rem; }
+    fieldset td, fieldset th { font-size: .81rem; }
+    fieldset small { font-size: .755rem; }
+    fieldset th:first-child { max-width: 6rem; padding-right: .25rem; overflow-wrap: anywhere; }
+    fieldset th + th { padding-left: .35rem; }
+    summary, label { font-size: .93rem; }
+  }
+  @media print {
+    fieldset .ssim, fieldset .psnr { display: block !important; }
+    label { display: none; }
+  }
+</style>

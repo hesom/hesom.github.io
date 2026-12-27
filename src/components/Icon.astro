@@ -1,0 +1,21 @@
+---
+type Symbol = 'arrow' | 'down' | 'up' | 'back' | 'external' | 'menu' | 'close' | 'compare' | 'info' | 'download' | 'chevron' | 'mail' | 'zoom';
+interface Props { name: Symbol; size?: number }
+const { name, size = 20 } = Astro.props;
+const paths: Record<Symbol, string> = {
+  arrow: 'M3 12h17M13 5l7 7-7 7',
+  down: 'M12 3v17m-7-7 7 7 7-7',
+  up: 'M12 21V4m-7 7 7-7 7 7',
+  back: 'M21 12H4m7-7-7 7 7 7',
+  external: 'M5 19 19 5M6 5h13v13',
+  menu: 'M2 8h20M2 16h20',
+  close: 'M4 4l16 16M20 4 4 20',
+  compare: 'M8.25 7.5 3.75 12l4.5 4.5m7.5-9 4.5 4.5-4.5 4.5',
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6M12 7v.5',
+  zoom: 'M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 0 1 14.5 0Zm-2.1 5.15L21 21M7 10.25h6.5M10.25 7v6.5',
+  download: 'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5',
+  chevron: 'm6 9 6 6 6-6',
+  mail: 'M2 5h20v14H2zM2 6l10 8L22 6',
+};
+---
+<svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]} /></svg>

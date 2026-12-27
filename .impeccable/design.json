@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T10:07:15.959Z",
+  "title": "Design System: Hendrik Sommerhoff",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "primary",
+        "displayName": "Deep teal",
+        "tonalRamp": [
+          "oklch(15% 0.08358 183.64)",
+          "oklch(26.43% 0.08358 183.64)",
+          "oklch(37.86% 0.08358 183.64)",
+          "oklch(49.29% 0.08358 183.64)",
+          "oklch(60.71% 0.08358 183.64)",
+          "oklch(72.14% 0.08358 183.64)",
+          "oklch(83.57% 0.08358 183.64)",
+          "oklch(95% 0.08358 183.64)"
+        ]
+      },
+      "teal-dark": {
+        "role": "primary",
+        "displayName": "Dark teal",
+        "tonalRamp": [
+          "oklch(15% 0.06618 184.36)",
+          "oklch(26.43% 0.06618 184.36)",
+          "oklch(37.86% 0.06618 184.36)",
+          "oklch(49.29% 0.06618 184.36)",
+          "oklch(60.71% 0.06618 184.36)",
+          "oklch(72.14% 0.06618 184.36)",
+          "oklch(83.57% 0.06618 184.36)",
+          "oklch(95% 0.06618 184.36)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Off-white paper",
+        "tonalRamp": [
+          "oklch(15% 0.00408 121.56)",
+          "oklch(26.43% 0.00408 121.56)",
+          "oklch(37.86% 0.00408 121.56)",
+          "oklch(49.29% 0.00408 121.56)",
+          "oklch(60.71% 0.00408 121.56)",
+          "oklch(72.14% 0.00408 121.56)",
+          "oklch(83.57% 0.00408 121.56)",
+          "oklch(95% 0.00408 121.56)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal ink",
+        "tonalRamp": [
+          "oklch(15% 0.01178 187.05)",
+          "oklch(26.43% 0.01178 187.05)",
+          "oklch(37.86% 0.01178 187.05)",
+          "oklch(49.29% 0.01178 187.05)",
+          "oklch(60.71% 0.01178 187.05)",
+          "oklch(72.14% 0.01178 187.05)",
+          "oklch(83.57% 0.01178 187.05)",
+          "oklch(95% 0.01178 187.05)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Body charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.01451 183.43)",
+          "oklch(26.43% 0.01451 183.43)",
+          "oklch(37.86% 0.01451 183.43)",
+          "oklch(49.29% 0.01451 183.43)",
+          "oklch(60.71% 0.01451 183.43)",
+          "oklch(72.14% 0.01451 183.43)",
+          "oklch(83.57% 0.01451 183.43)",
+          "oklch(95% 0.01451 183.43)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Muted grey-green",
+        "tonalRamp": [
+          "oklch(15% 0.01779 181.19)",
+          "oklch(26.43% 0.01779 181.19)",
+          "oklch(37.86% 0.01779 181.19)",
+          "oklch(49.29% 0.01779 181.19)",
+          "oklch(60.71% 0.01779 181.19)",
+          "oklch(72.14% 0.01779 181.19)",
+          "oklch(83.57% 0.01779 181.19)",
+          "oklch(95% 0.01779 181.19)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Grey-green rule",
+        "tonalRamp": [
+          "oklch(15% 0.01273 156.96)",
+          "oklch(26.43% 0.01273 156.96)",
+          "oklch(37.86% 0.01273 156.96)",
+          "oklch(49.29% 0.01273 156.96)",
+          "oklch(60.71% 0.01273 156.96)",
+          "oklch(72.14% 0.01273 156.96)",
+          "oklch(83.57% 0.01273 156.96)",
+          "oklch(95% 0.01273 156.96)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26.43% 0 0)",
+          "oklch(37.86% 0 0)",
+          "oklch(49.29% 0 0)",
+          "oklch(60.71% 0 0)",
+          "oklch(72.14% 0 0)",
+          "oklch(83.57% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "label-overlay": {
+        "role": "neutral",
+        "displayName": "Threshold label background",
+        "tonalRamp": [
+          "oklch(15% 0 0 / 80%)",
+          "oklch(26.43% 0 0 / 80%)",
+          "oklch(37.86% 0 0 / 80%)",
+          "oklch(49.29% 0 0 / 80%)",
+          "oklch(60.71% 0 0 / 80%)",
+          "oklch(72.14% 0 0 / 80%)",
+          "oklch(83.57% 0 0 / 80%)",
+          "oklch(95% 0 0 / 80%)"
+        ]
+      },
+      "divider-rim": {
+        "role": "neutral",
+        "displayName": "Divider rim",
+        "tonalRamp": [
+          "oklch(15% 0 0 / 24%)",
+          "oklch(26.43% 0 0 / 24%)",
+          "oklch(37.86% 0 0 / 24%)",
+          "oklch(49.29% 0 0 / 24%)",
+          "oklch(60.71% 0 0 / 24%)",
+          "oklch(72.14% 0 0 / 24%)",
+          "oklch(83.57% 0 0 / 24%)",
+          "oklch(95% 0 0 / 24%)"
+        ]
+      },
+      "evidence": {
+        "role": "neutral",
+        "displayName": "Pale sage",
+        "tonalRamp": [
+          "oklch(15% 0.00995 155.09)",
+          "oklch(26.43% 0.00995 155.09)",
+          "oklch(37.86% 0.00995 155.09)",
+          "oklch(49.29% 0.00995 155.09)",
+          "oklch(60.71% 0.00995 155.09)",
+          "oklch(72.14% 0.00995 155.09)",
+          "oklch(83.57% 0.00995 155.09)",
+          "oklch(95% 0.00995 155.09)"
+        ]
+      },
+      "evidence-rule": {
+        "role": "neutral",
+        "displayName": "Panel rule",
+        "tonalRamp": [
+          "oklch(15% 0.01962 162.85)",
+          "oklch(26.43% 0.01962 162.85)",
+          "oklch(37.86% 0.01962 162.85)",
+          "oklch(49.29% 0.01962 162.85)",
+          "oklch(60.71% 0.01962 162.85)",
+          "oklch(72.14% 0.01962 162.85)",
+          "oklch(83.57% 0.01962 162.85)",
+          "oklch(95% 0.01962 162.85)"
+        ]
+      },
+      "baseline": {
+        "role": "neutral",
+        "displayName": "Baseline green",
+        "tonalRamp": [
+          "oklch(15% 0.03049 172.92)",
+          "oklch(26.43% 0.03049 172.92)",
+          "oklch(37.86% 0.03049 172.92)",
+          "oklch(49.29% 0.03049 172.92)",
+          "oklch(60.71% 0.03049 172.92)",
+          "oklch(72.14% 0.03049 172.92)",
+          "oklch(83.57% 0.03049 172.92)",
+          "oklch(95% 0.03049 172.92)"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Comparison track",
+        "tonalRamp": [
+          "oklch(15% 0.01513 158.21)",
+          "oklch(26.43% 0.01513 158.21)",
+          "oklch(37.86% 0.01513 158.21)",
+          "oklch(49.29% 0.01513 158.21)",
+          "oklch(60.71% 0.01513 158.21)",
+          "oklch(72.14% 0.01513 158.21)",
+          "oklch(83.57% 0.01513 158.21)",
+          "oklch(95% 0.01513 158.21)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two lines of the name on the home page."
+      },
+      "study-title": {
+        "displayName": "Study title",
+        "purpose": "The main heading of each study."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home page section headings."
+      },
+      "study-heading": {
+        "displayName": "Study heading",
+        "purpose": "Study sections, evidence and figure explanations."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titles in the selected work list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Work teasers and biography."
+      },
+      "study-body": {
+        "displayName": "Study body",
+        "purpose": "Contribution, approach and limitations."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Monospaced project tools, study venues, dates, thresholds and supplemental panel labels."
+      },
+      "caption": {
+        "displayName": "Figure caption",
+        "purpose": "Figure captions and the expandable explanation beneath the opening comparison."
+      },
+      "reference": {
+        "displayName": "Figure reference",
+        "purpose": "Monospaced link to the original figure."
+      },
+      "scale-guide": {
+        "displayName": "Scale guide",
+        "purpose": "Color range and interval in the depth and error comparisons."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary actions and text links."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Main section links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "divider-rim",
+        "value": "0 0 0 1px rgb(0 0 0 / 24%)",
+        "purpose": "Keep the white divider visible over bright areas of the published panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Navigation underlines and directional arrows."
+      },
+      {
+        "name": "interaction",
+        "value": ".18s ease",
+        "purpose": "Link, button and disclosure color changes."
+      },
+      {
+        "name": "underline",
+        "value": ".24s var(--ease)",
+        "purpose": "Expand the navigation underline from the left."
+      },
+      {
+        "name": "arrow",
+        "value": ".23s var(--ease)",
+        "purpose": "Move a work arrow 6px right or an external arrow 3px up and right."
+      },
+      {
+        "name": "title",
+        "value": ".2s ease",
+        "purpose": "Work title color."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s",
+        "purpose": "Disable transitions and animations for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Tighten margins and work columns",
+        "value": "1120px"
+      },
+      {
+        "name": "Narrow study column gap",
+        "value": "1080px"
+      },
+      {
+        "name": "Reduce divider handle diameter to 35px",
+        "value": "1040px"
+      },
+      {
+        "name": "German actions at 951–1020px",
+        "value": "1020px"
+      },
+      {
+        "name": "Collapse section navigation",
+        "value": "960px"
+      },
+      {
+        "name": "Compact introduction at 761–950px",
+        "value": "950px"
+      },
+      {
+        "name": "Stack study content",
+        "value": "900px"
+      },
+      {
+        "name": "Stack home content",
+        "value": "760px"
+      },
+      {
+        "name": "Compact study layout",
+        "value": "650px"
+      },
+      {
+        "name": "Tighten threshold image spacing and paragraph leading",
+        "value": "580px"
+      },
+      {
+        "name": "Compact score tables",
+        "value": "540px"
+      },
+      {
+        "name": "Compact paired comparisons",
+        "value": "470px"
+      },
+      {
+        "name": "Tighten figure labels and opening caption",
+        "value": "460px"
+      },
+      {
+        "name": "Stack chronology dates",
+        "value": "450px"
+      },
+      {
+        "name": "Tighten header spacing",
+        "value": "440px"
+      },
+      {
+        "name": "Hide the subject in the opening caption",
+        "value": "370px"
+      },
+      {
+        "name": "Allow German title hyphenation",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The filled link leads into selected work.",
+      "html": "<a class=\"ds-button\" href=\"#work\">Explore my work<svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17m-7-7 7 7 7-7\"></path></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:.68rem;font:570 1rem/1.3 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;letter-spacing:-.008em;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;transition:color .18s ease,background-color .18s ease}.ds-button:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media (prefers-reduced-motion:reduce){.ds-button{transition:none}}.ds-button{gap:1.15rem;color:white;padding:.93rem 1.35rem;border-radius:5px;background:var(--teal, #006a60);min-height:50px;box-sizing:border-box}.ds-button:hover{background:var(--teal-dark, #004c45)}@media(max-width:760px){.ds-button{font-size:.946rem;padding:.8rem 1rem;min-height:47px;gap:.8rem}}"
+    },
+    {
+      "name": "Contact link",
+      "kind": "button",
+      "refersTo": "contact-link",
+      "description": "The secondary action pairs charcoal text with a teal arrow.",
+      "html": "<a class=\"ds-text-link ds-touch\" href=\"#contact\">Get in touch<svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h17M13 5l7 7-7 7\"></path></svg></a>",
+      "css": ".ds-touch{display:inline-flex;align-items:center;justify-content:center;gap:.68rem;font:570 1rem/1.3 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;letter-spacing:-.008em;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;transition:color .18s ease,background-color .18s ease}.ds-touch:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media (prefers-reduced-motion:reduce){.ds-touch{transition:none}}.ds-touch{min-height:44px;color:var(--ink, #171f1e)}.ds-touch svg{color:var(--teal, #006a60)}.ds-touch:hover{color:var(--teal-dark, #004c45);text-decoration:underline}@media(max-width:760px){.ds-touch{font-size:.946rem}}"
+    },
+    {
+      "name": "Study return link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "A left arrow points back to the full work index.",
+      "html": "<a class=\"ds-text-link\" href=\"/#work\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12H4m7-7-7 7 7 7\"></path></svg>All work</a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;justify-content:center;gap:.68rem;font:570 1rem/1.3 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;letter-spacing:-.008em;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;transition:color .18s ease,background-color .18s ease}.ds-text-link:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media (prefers-reduced-motion:reduce){.ds-text-link{transition:none}}.ds-text-link{min-height:44px;color:var(--teal, #006a60)}.ds-text-link:hover{color:var(--teal-dark, #004c45);text-decoration:underline}@media(max-width:760px){.ds-text-link{font-size:.946rem}}@media(max-width:650px){.ds-text-link{font-size:.86rem;gap:.35rem}}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "refersTo": "section-links",
+      "description": "Work stays underlined on the study pages.",
+      "html": "<nav aria-label=\"Main navigation\"><ul class=\"ds-section-links\" id=\"ds-sections\"><li><a href=\"/#work\" class=\"ds-active\">Work</a></li><li><a href=\"/#about\">About</a></li><li><a href=\"/#publications\">Publications</a></li><li><a href=\"/#contact\">Contact</a></li></ul></nav>",
+      "css": ".ds-section-links{display:flex;align-items:center;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:0 clamp(1.25rem,2.45vw,2.6rem)}.ds-section-links a{display:flex;align-items:center;position:relative;min-height:44px;font:490 1rem/1.5 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;letter-spacing:-.012em;white-space:nowrap;color:var(--ink, #171f1e);text-decoration:none;transition:color .18s ease}.ds-section-links a::after{content:\"\";position:absolute;inset:auto 0 6px;height:1px;background:var(--teal, #006a60);transform:scaleX(0);transform-origin:left center;transition:transform .24s var(--ease, cubic-bezier(.16, 1, .3, 1))}.ds-section-links a:is(:hover,:focus-visible,.ds-active)::after{transform:scaleX(1)}.ds-section-links a:is(:hover,.ds-active){color:var(--teal, #006a60)}.ds-section-links a:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media (prefers-reduced-motion:reduce){.ds-section-links a,.ds-section-links a::after{transition:none}}"
+    },
+    {
+      "name": "Language navigation",
+      "kind": "nav",
+      "refersTo": "language",
+      "description": "The current language appears in heavier teal type.",
+      "html": "<nav aria-label=\"Language\" class=\"ds-language\"><span lang=\"en\" aria-current=\"page\">EN</span><a data-translation=\"\" href=\"/de/work/sensor-design/\" lang=\"de\" aria-label=\"DE – Deutsch\">DE</a></nav>",
+      "css": ".ds-language{display:flex;align-items:center;gap:10px;font:550 .9rem/1.5 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;color:var(--secondary, #566461)}.ds-language>*{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:24px}.ds-language [aria-current]{color:var(--teal, #006a60);font-weight:710}.ds-language::after{content:\"/\";color:#909c98;order:1;font-weight:400}.ds-language>:last-child{order:2}.ds-language a{color:inherit;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;transition:color .18s ease}.ds-language a:hover{color:var(--teal, #006a60);text-decoration:underline}.ds-language a:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media (prefers-reduced-motion:reduce){.ds-language a{transition:none}}@media(max-width:760px){.ds-language{font-size:.82rem;gap:7px}}@media(max-width:440px){.ds-language{gap:3px}}"
+    },
+    {
+      "name": "Stanford Dragon caption",
+      "kind": "custom",
+      "refersTo": "figure-caption",
+      "description": "The caption explains the weight threshold and links to the renderer and original figure.",
+      "html": "<figure class=\"ds-figure\"><figcaption><p><strong>Outlier Removal</strong> · Raising the threshold T hides more stray points around the Stanford Dragon. Drag to compare.</p><a class=\"renderer-link\" href=\"/work/point-cloud-rendering/\">How the renderer works →</a><a class=\"figure-source\" href=\"https://dspace.ub.uni-siegen.de/bitstreams/9c5e56c1-e65e-4d3c-8efe-d9d036a9c356/download#page=139\">Fig. 7.8<svg aria-hidden=\"true\" focusable=\"false\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a></figcaption></figure>",
+      "css": ".ds-figure{margin:0;width:100%;max-width:530px}.ds-figure figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.85rem;font:400 .86rem/1.5 \"DM Sans\",sans-serif;color:var(--secondary)}.figure-source{display:inline-flex;align-items:center;gap:.3rem;min-height:36px;font:.85rem \"IBM Plex Mono\",monospace;color:var(--teal);text-decoration:none;white-space:nowrap}.figure-source:hover{text-decoration:underline}.ds-figure p{grid-column:1/-1;margin:.3rem 0 0;line-height:1.55}.renderer-link{font-weight:570;color:var(--teal);text-decoration:none}.renderer-link:hover{text-decoration:underline}"
+    },
+    {
+      "name": "Figure reference",
+      "kind": "custom",
+      "refersTo": "figure-source",
+      "description": "The figure number leads directly to the matching panel in its original publication.",
+      "html": "<a class=\"figure-source\" href=\"https://dspace.ub.uni-siegen.de/bitstreams/9c5e56c1-e65e-4d3c-8efe-d9d036a9c356/download#page=139\">Fig. 7.8<svg aria-hidden=\"true\" focusable=\"false\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a>",
+      "css": ".figure-source{display:inline-flex;align-items:center;gap:.3rem;min-height:36px;font:.85rem \"IBM Plex Mono\",monospace;color:var(--teal);text-decoration:none;white-space:nowrap}.figure-source:hover{text-decoration:underline}"
+    },
+    {
+      "name": "Scale caption",
+      "kind": "custom",
+      "refersTo": "scale-guide",
+      "description": "The scale below the depth reconstruction figure describes the absolute error in the insets.",
+      "html": "<figure class=\"ds-figure\"><figcaption><span>Depth-only super-resolution on NYU Depth v2</span><a class=\"figure-source\" href=\"https://www.mdpi.com/2313-433X/8/5/138#jimaging-08-00138-f004\">Fig. 4<svg aria-hidden=\"true\" focusable=\"false\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a><span class=\"scale-guide\">The insets show absolute error. The scale is marked every 0.2, from 0.0 in purple to 1.0 in yellow.</span></figcaption></figure>",
+      "css": ".ds-figure{margin:0;width:100%;max-width:570px}.ds-figure figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.85rem;font:400 .86rem/1.5 \"DM Sans\",sans-serif;color:var(--secondary)}.figure-source{display:inline-flex;align-items:center;gap:.3rem;min-height:36px;font:.85rem \"IBM Plex Mono\",monospace;color:var(--teal);text-decoration:none;white-space:nowrap}.figure-source:hover{text-decoration:underline}.ds-figure .scale-guide{grid-column:1/-1;margin-top:.25rem;font-size:1rem;line-height:1.5;color:var(--text)}"
+    },
+    {
+      "name": "Comparison setting",
+      "kind": "input",
+      "refersTo": "comparison-select",
+      "description": "The sensor study compares layouts at a fixed resolution. The gains use the same zero-to-four percentage point scale for every selection.",
+      "html": "<label class=\"ds-picker\"><span>Sensor resolution</span><span class=\"ds-select-box\"><select><option value=\"0\">128 × 64 pixels</option><option value=\"1\" selected=\"\">256 × 128 pixels</option><option value=\"2\">512 × 256 pixels</option></select><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg></span></label>",
+      "css": ".ds-picker{display:grid;gap:.45rem;color:var(--text, #414c4a);font:550 .92rem/1.5 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif}.ds-select-box{position:relative}.ds-select-box svg{position:absolute;top:50%;right:.85rem;transform:translateY(-50%);pointer-events:none;color:var(--teal, #006a60)}.ds-picker select{box-sizing:border-box;appearance:none;width:100%;font:520 1.02rem/1.25 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;padding:.8rem 2.45rem .8rem .85rem;background:var(--paper, #f9faf7);border:1px solid #7d918a;border-radius:4px;color:var(--ink, #171f1e);cursor:pointer}.ds-picker select:focus-visible {outline:2px solid var(--teal, #006a60);outline-offset:5px}@media(max-width:470px){.ds-picker select{font-size:.9rem}}@media(forced-colors:active){.ds-picker select{appearance:auto}.ds-select-box svg{display:none}}"
+    },
+    {
+      "name": "Results panel",
+      "kind": "custom",
+      "refersTo": "evidence",
+      "description": "The rendering study shows color PSNR by scene. The full results panel also includes a choice of two depth error measures for Fireplace Room.",
+      "html": "<section class=\"ds-evidence\" id=\"ds-results\" aria-labelledby=\"ds-results-title\"><h2 id=\"ds-results-title\">Reconstruction quality</h2><h3>Color · PSNR in dB <span>Table 2</span></h3><p>Basic uses opaque splats. A higher peak signal-to-noise ratio (PSNR) means the colors are closer to the reference image.</p><table aria-label=\"Color reconstruction PSNR in dB\"><thead><tr><th scope=\"col\">Scene</th><th scope=\"col\">Basic</th><th scope=\"col\">EWA</th><th scope=\"col\">A-buffer</th></tr></thead><tbody><tr><th scope=\"row\">Livingroom1</th><td>22.89</td><td>26.73</td><td><strong>27.74</strong></td></tr><tr><th scope=\"row\">Office1</th><td>23.57</td><td>27.15</td><td><strong>28.24</strong></td></tr><tr><th scope=\"row\">Table</th><td>25.05</td><td>25.99</td><td><strong>27.73</strong></td></tr></tbody></table></section>",
+      "css": ".ds-evidence{color:var(--ink, #171f1e);font:400 1rem/1.5 \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif;background:#eaf1ec;padding:clamp(1.7rem,2.8vw,2.7rem);border-radius:4px}.ds-evidence h2{margin:0 0 1.25rem;font-size:clamp(1.62rem,2.08vw,2rem);font-weight:540;line-height:1.15;letter-spacing:-.017em}.ds-evidence p{margin:0;line-height:1.56;color:var(--text, #414c4a);text-wrap:pretty}.ds-evidence h3{margin:0 0 .65rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .7rem;font-size:1.13rem;line-height:1.15;font-weight:540;letter-spacing:-.017em}.ds-evidence h3 span{color:var(--secondary,#566461);font:.82rem/1.5 var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);letter-spacing:0}.ds-evidence table{margin-top:.75rem;width:100%;border-collapse:collapse}.ds-evidence :is(th,td){padding:.62rem 0;text-align:right;font-weight:450;border-bottom:1px solid #c1d0c8}.ds-evidence th:first-child{text-align:left}.ds-evidence thead th{color:var(--secondary,#566461);font-size:.92em;font-weight:520}.ds-evidence td{font-family:var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);color:var(--text,#414c4a)}.ds-evidence td{font-weight:400}.ds-evidence td strong{font-weight:700;color:var(--teal-dark,#004c45)}.ds-evidence thead th:last-child{font-weight:660;color:var(--teal-dark,#004c45)}@media(max-width:1080px){.ds-evidence{padding:1.6rem}}@media(max-width:900px){.ds-evidence{padding:2rem}}@media(max-width:650px){.ds-evidence{padding:1.65rem .95rem}}@media(max-width:540px){.ds-evidence table{font-size:clamp(.82rem,3.85vw,.98rem)}.ds-evidence h3{font-size:1.04rem}.ds-evidence h3 span{font-size:.76rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Article",
+    "overview": "Hendrik’s name sits beside two Stanford Dragon renders from his dissertation. Readers can move a divider to inspect the same detail in each image. The work index below uses panels from the papers themselves.\n\nEach study reads like a short paper. A pale results panel brings the measurement, comparison and source together while the surrounding text explains the work and its limits.",
+    "keyCharacteristics": [
+      "Charcoal type on off-white paper with generous margins.",
+      "Teal links and monospaced dates, measurements and threshold labels.",
+      "Published figures with their original colors, scales and linked figure numbers."
+    ],
+    "rules": [
+      {
+        "name": "The Figure Color Rule",
+        "body": "Keep each source panel’s colors, annotations and scale intact. Apply the interface palette to the surrounding controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "Use IBM Plex Mono for dates, project tools, study venues, threshold labels and summary values. Align numeric columns to the right and use tabular figures for dense DM Sans score tables. Bold the best measurement within each comparable group. Higher mIoU, PSNR and SSIM win. Lower MAE and RMSE win. Emphasize both FlowADMM totals separately from the individual method comparisons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Separate sections with space and fine rules (1px). Use a change of background for evidence and keep page surfaces free of shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do retain units, denominators, baselines and source notes alongside measurements.",
+      "Do localize controls and number formatting while preserving original paper titles.",
+      "Do honor reduced motion by disabling transitions and smooth scrolling."
+    ],
+    "donts": [
+      "Don't filter, recolor or generate substitutes for the published panels.",
+      "Don't interpolate research results as the divider moves.",
+      "Don't make reading the studies or navigating the site depend on scripts."
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+---
+import { renderingColor, renderingDepth } from '../../data/measurements';
+import { publications } from '../../data/publications';
+import type { Language } from '../../data/studies';
+import Icon from '../Icon.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const table = de ? 'Tabelle' : 'Table';
+const score = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const noise = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const metrics = ['MAE', 'RMSE'] as const;
+---
+<div class="render-result">
+  <h3>{de ? 'Farbe · PSNR in dB' : 'Color · PSNR in dB'} <span>{table} 2</span></h3>
+  <p>{de
+    ? 'Die Spalte „Basic“ zeigt das Ergebnis für opake Splats. Je höher der PSNR-Wert, desto besser stimmen die Farben mit dem Referenzbild überein.'
+    : 'Basic uses opaque splats. A higher peak signal-to-noise ratio (PSNR) means the colors are closer to the reference image.'}</p>
+  <table class="render-color">
+    <caption class="sr-only">{de ? 'PSNR der Farbbilder in dB' : 'Color reconstruction PSNR in dB'}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{de ? 'Szene' : 'Scene'}</th>
+        <th scope="col">Basic</th><th scope="col">EWA</th><th scope="col">A-buffer</th>
+      </tr>
+    </thead>
+    <tbody>
+      {renderingColor.map(row => (
+        <tr>
+          <th scope="row">{row.scene}</th>
+          {[row.basic, row.ewa, row.binned].map((value, _, values) => (
+            <td>{value === Math.max(...values) ? <strong>{score.format(value)}</strong> : score.format(value)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<div class="render-result">
+  <h3>{de ? 'Tiefenfehler in cm' : 'Depth error in cm'} <span>{table} 1</span></h3>
+  <p>{de
+    ? 'Für die Szene „Fireplace Room“ haben wir zehn Tiefenbilder einer Pferdestatue künstlich verrauscht. Die Standardabweichung des Rauschens wächst linear mit k und quadratisch mit der Tiefe. Kleinere Fehler sind besser.'
+    : 'We added noise to ten depth images of a horse statue in Fireplace Room. The standard deviation of the noise scales with k and with the square of the depth. Lower errors are better.'}</p>
+  <fieldset>
+    <legend class="sr-only">{de ? 'Fehlermaß für Fireplace Room' : 'Depth error metric for Fireplace Room'}</legend>
+    {metrics.map((metric, i) => (
+      <label><input type="radio" name="depth-metric" value={metric} checked={i === 0} />{metric}</label>
+    ))}
+    {metrics.map((metric, i) => (
+      <table class={'render-' + metric}>
+        <caption class="sr-only">Fireplace Room · {metric} in cm</caption>
+        <thead>
+          <tr>
+            <th scope="col"><i>k</i></th>
+            <th scope="col">Opaque</th><th scope="col">EWA</th><th scope="col">A-buffer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {renderingDepth.map(row => (
+            <tr>
+              <th scope="row">{noise.format(row.k)}</th>
+              {[row.opaque[i], row.ewa[i], row.binned[i]].map((value, _, values) => (
+                <td>{value === Math.min(...values) ? <strong>{score.format(value)}</strong> : score.format(value)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ))}
+  </fieldset>
+  <p class="source-note">{de
+    ? 'Der MAE ist der mittlere absolute Fehler. Beim RMSE fallen große Abweichungen stärker ins Gewicht.'
+    : 'MAE is the mean absolute error. Root mean square error (RMSE) gives larger errors more weight.'}</p>
+  <a class="text-link source-link" href={publications.rendering.url}>
+    {de ? 'Tabellen 1 und 2, S. 1834' : 'Tables 1 and 2, p. 1834'} <Icon name="external" size={16} />
+  </a>
+</div>
+
+<style>
+  .render-result + .render-result { margin-top: 2rem; }
+  h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .7rem; font-size: 1.13rem; }
+  h3 span { color: var(--secondary); font: .82rem/1.5 var(--mono); letter-spacing: 0; }
+  p { margin-top: .65rem; }
+  .source-link { margin-top: .4rem; }
+  table { width: 100%; margin-top: .75rem; border-collapse: collapse; }
+  th, td { padding: .62rem 0; text-align: right; border-bottom: var(--rule); font-weight: 450; }
+  th:first-child { text-align: left; }
+  thead th { color: var(--secondary); font-size: .92em; font-weight: 520; }
+  td { font-family: var(--mono); font-weight: 400; color: var(--text); }
+  td strong { color: var(--teal-dark); }
+  thead th:last-child { font-weight: 660; color: var(--teal-dark); }
+  fieldset { border: 0; padding: 0; margin: .45rem 0 1rem; min-width: 0; }
+  label { display: inline-flex; gap: .45rem; align-items: center; min-height: 42px; margin-right: 1.35rem; cursor: pointer; }
+  input { width: 1rem; height: 1rem; margin: 0; }
+  fieldset table { margin-top: 0; }
+  fieldset:has([value="MAE"]:checked) .render-RMSE,
+  fieldset:has([value="RMSE"]:checked) .render-MAE { display: none; }
+  @media (max-width: 540px) {
+    table { font-size: clamp(.82rem, 3.85vw, .98rem); }
+    h3 { font-size: 1.04rem; }
+    h3 span { font-size: .76rem; }
+  }
+  @media print {
+    fieldset label { display: none; }
+    fieldset table { display: table !important; margin-top: 1rem; }
+    fieldset caption { position: static; clip-path: none; width: auto; height: auto; text-align: left; }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import { sensorPipeline } from '../data/media';
+import type { Language, Section } from '../data/studies';
+import FigureLink from './FigureLink.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Language; section: Section }
+const { lang, section } = Astro.props;
+const { file, label, alt } = sensorPipeline;
+---
+<section id="figure" class="pipeline" aria-labelledby="figure-title">
+  <figure>
+    <img src={file.src} width={file.width} height={file.height} alt={alt[lang]} loading="lazy" />
+    <figcaption>
+      <span>{label[lang]}</span>
+      <a class="enlarge" href={file.src}>
+        <Icon name="zoom" size={17} />{lang === 'de' ? 'Vergrößern' : 'Enlarge'}
+      </a>
+      <FigureLink {lang} id="pipeline" />
+    </figcaption>
+  </figure>
+  <h2 id="figure-title">{section.heading}</h2>
+  <div class="explanation">
+    {section.paragraphs.map(p => <p>{p}</p>)}
+  </div>
+</section>
+
+<dialog id="pipeline-zoom" aria-labelledby="pipeline-label">
+  <div class="zoom-header">
+    <span id="pipeline-label">{label[lang]}</span>
+    <button aria-label={lang === 'de' ? 'Schließen' : 'Close'}><Icon name="close" size={22} /></button>
+  </div>
+  <div class="zoom-window" tabindex="0" role="region" aria-labelledby="pipeline-label">
+    <img src={file.src} width={file.width} height={file.height} alt={alt[lang]} loading="lazy" />
+  </div>
+  <p class="pan-hint">
+    <Icon name="compare" size={18} />
+    {lang === 'de' ? 'Seitlich scrollen, um die ganze Abbildung zu sehen.' : 'Scroll sideways to see the full diagram.'}
+  </p>
+</dialog>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('.pipeline .enlarge');
+  const viewer = document.querySelector<HTMLDialogElement>('#pipeline-zoom');
+  if (link && viewer?.showModal) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    const pane = viewer.querySelector<HTMLElement>('.zoom-window')!;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.showModal();
+      pane.scrollTo(0, 0);
+      if (pane.scrollWidth > pane.clientWidth) pane.focus();
+    });
+    viewer.querySelector('button')!.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
+
+<style>
+  .pipeline {
+    border-top: var(--rule);
+    padding-block: clamp(2rem, 3.5vw, 3.6rem) clamp(2.5rem, 4.5vw, 4.2rem);
+  }
+  figure { position: relative; }
+  figure img {
+    width: 100%;
+    height: auto;
+    background: white;
+    padding: clamp(1rem, 2.3vw, 2.25rem) clamp(.6rem, 3.65vw, 3.8rem);
+    border-radius: 3px;
+  }
+  figcaption {
+    display: flex;
+    gap: .75rem 1.6rem;
+    align-items: center;
+    margin-top: .5rem;
+    color: var(--secondary);
+    font-size: .86rem;
+  }
+  figcaption > span { margin-right: auto; }
+  .enlarge { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; color: var(--teal); }
+  .enlarge:hover { text-decoration: underline; }
+  .enlarge::after { content: ''; position: absolute; inset: 0 0 3rem; cursor: zoom-in; }
+  :global(html:has(#pipeline-zoom[open])) { overflow: hidden; }
+  dialog {
+    width: min(96vw, 2040px);
+    max-width: none;
+    max-height: 95dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ink);
+    background: white;
+  }
+  dialog::backdrop { background: rgb(12 22 21 / 65%); }
+  .zoom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .4rem .5rem .4rem 1rem;
+    font-weight: 550;
+    border-bottom: var(--rule);
+  }
+  .zoom-header button { display: grid; place-items: center; min-width: 44px; height: 44px; }
+  .zoom-header button:hover { color: var(--teal); }
+  .zoom-header button:focus-visible, .zoom-window:focus-visible { outline-offset: -3px; }
+  .zoom-window { overflow: auto; overscroll-behavior: contain; max-height: calc(95dvh - 8rem); }
+  .zoom-window img { width: 100%; height: auto; min-width: 68rem; }
+  .pan-hint { display: none; }
+  h2 { font-size: clamp(1.62rem, 2.08vw, 2rem); margin-block: 1.6rem .95rem; }
+  .explanation { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; }
+  .explanation p { line-height: 1.64; font-size: clamp(1.065rem, 1.29vw, 1.2rem); letter-spacing: -.006em; }
+  @media (max-width: 70.84rem) {
+    .pan-hint {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .88rem;
+      padding: .75rem 1rem;
+      border-top: var(--rule);
+    }
+  }
+  @media (max-width: 900px) {
+    .explanation { grid-template-columns: 1fr; gap: 1rem; max-width: 68ch; }
+  }
+  @media (max-width: 650px) {
+    figure img { padding: .6rem .4rem; }
+    figure { margin-inline: -.7rem; }
+    figcaption { margin: .25rem .7rem 0; justify-content: space-between; }
+    figcaption > span { display: none; }
+    h2 { margin-top: 1rem; }
+    .explanation p { line-height: 1.58; }
+  }
+  @media print {
+    .enlarge { display: none; }
+  }
+</style>

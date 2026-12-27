@@ -1,0 +1,28 @@
+---
+import { dissertationPDF, figureSources, type FigureId } from '../data/publications';
+import type { Language } from '../data/studies';
+import Icon from './Icon.astro';
+
+interface Props { lang: Language; id: FigureId }
+const { lang, id } = Astro.props;
+const { number, url } = figureSources[id];
+const de = lang === 'de';
+const source = url.startsWith(dissertationPDF) ? 'Dissertation' : 'Original';
+---
+<a class="figure-source" href={url}>
+  {de ? 'Abb.' : 'Fig.'} {number}
+  <span class="sr-only"> · {source}{url.includes('#page=') && ' (PDF)'}</span>
+  <Icon name="external" size={14} />
+</a>
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-height: 36px;
+    white-space: nowrap;
+    font: .85rem var(--mono);
+    color: var(--teal);
+  }
+  a:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,100 @@
+---
+import Page from '../layouts/Page.astro';
+import PublicationList from './PublicationList.astro';
+import Comparison from './Comparison.astro';
+import PaperImage from './PaperImage.astro';
+import Icon from './Icon.astro';
+import { studies, urlFor, type Language } from '../data/studies';
+import { publications, scholar, studyVenue } from '../data/publications';
+import { workImages } from '../data/media';
+import { cvPaths } from '../data/cv';
+import { copy } from '../data/copy';
+import '../styles/home.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const publicationCount = Object.keys(publications).length;
+const recentCount = 5;
+---
+<Page lang={lang}>
+  <div class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-copy">
+        <h1 id="name"><span>{t.nameLine}</span> Sommerhoff</h1>
+        <p class="field">{t.field}</p>
+        <p class="opening">{t.intro}</p>
+        <div class="actions">
+          <a class="button" href="#work">{t.explore}<Icon name="down" size={18} /></a>
+          <a class="text-link touch" href="#contact">{t.touch}<Icon name="arrow" size={18} /></a>
+        </div>
+        <p class="availability">{t.availability}</p>
+      </div>
+      <Comparison lang={lang} id="dragon" />
+    </section>
+
+    <section id="work" class="section work" aria-labelledby="work-title">
+      <h2 id="work-title">{t.selected}</h2>
+      <ul class="work-list">
+        {studies.map((study) => {
+          const paper = publications[study.id];
+          const text = study[lang];
+          const images = workImages[study.id];
+          return (
+            <li class="work-link">
+              <div class="paper-preview">
+                {images.map(({file, alt}) => <PaperImage src={file} alt={alt[lang]} thumbnail paired={images.length === 2} />)}
+              </div>
+              <div class="work-description">
+                <h3><a href={urlFor(lang, study)}>{text.title}</a></h3>
+                <p>{text.teaser}</p>
+                <div class="work-meta">
+                  <span class="tools">{study.tools}</span>
+                  <span class="venue">{studyVenue(study.id)[lang]} · {paper.year}</span>
+                </div>
+              </div>
+              <span class="work-arrow"><Icon name="arrow" size={29} /></span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 id="about-title">{t.about}</h2>
+        {t.bio.map(paragraph => <p>{paragraph}</p>)}
+        <p>{t.languages}</p>
+        <a class="button cv-download" download href={cvPaths[lang]}>
+          <Icon name="download" size={18} /> {t.cv} (PDF)
+        </a>
+      </div>
+      <ol class="timeline" aria-label={t.timelineLabel}>
+        {t.timeline.map(([date, title, detail]) => (
+          <li>
+            <span class="years">{date}</span>
+            <div><h3>{title}</h3><p>{detail}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="publications" class="section publications" aria-labelledby="publications-title">
+      <div class="publication-heading">
+        <h2 id="publications-title">{t.publications}</h2>
+        <a class="text-link" href={scholar}>Google Scholar <Icon name="external" size={18}/></a>
+      </div>
+      <PublicationList {lang} limit={recentCount} />
+      {publicationCount > recentCount && (
+        <details class="older-publications">
+          <summary>
+            <span class="more">{t.allPublications(publicationCount)}</span>
+            <span class="less">{t.fewerPublications}</span>
+            <Icon name="chevron" size={18} />
+          </summary>
+          <PublicationList {lang} offset={recentCount} />
+        </details>
+      )}
+    </section>
+  </div>
+</Page>
