@@ -125,6 +125,8 @@ export const code: Partial<Record<StudyId, string>> = {
   sensors: github + '/task_driven_sensors',
 };
 export const references = {
+  flowMethod: 'https://arxiv.org/html/2605.08640v1#S3',
+  sensorMethod: 'https://arxiv.org/pdf/2304.14736#page=3',
   flowTables: 'https://arxiv.org/html/2605.08640v1#S5.T1',
   sensorPipeline: dissertationPDF + '#page=68',
   sensorFigure: dissertationPDF + '#page=78',

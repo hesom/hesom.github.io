@@ -5,6 +5,7 @@ import { languages, home, studies, urlFor } from '../src/data/studies.ts';
 import { publications, code, github, linkedin, scholar, references, figureSources } from '../src/data/publications.ts';
 import { cvPaths } from '../src/data/cv.ts';
 import { l2s } from '../src/data/copy.ts';
+import { methods } from '../src/data/methods.ts';
 import { depthScores, houseScores, flowScores, memorial, renderingColor, renderingDepth, sensorScores, tasks } from '../src/data/measurements.ts';
 
 const directory = resolve(process.argv[2] || 'dist');
@@ -70,6 +71,27 @@ function checkMetadata(path, lang, study, tags, title, description) {
 function cssUrls(text, path) {
   for (const match of text.matchAll(/url\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)) {
     links.push({ path, value: match[1], kind: 'css' });
+  }
+}
+
+function checkMethod(path, lang, id, nodes) {
+  const method = methods[id];
+  const section = nodes.find(n => attribute(n, 'id') === 'method');
+  if (!section) return check(false, path + ' missing method');
+  const parts = [...elements(section)];
+  const steps = parts.filter(n => n.tagName === 'li');
+  check(content(section).includes(method.heading[lang]) &&
+    parts.some(n => attribute(n, 'href') === method.source), path + ' check method heading and source');
+  check(steps.length === method.steps.length, path + ' missing method steps');
+  for (const [i, step] of method.steps.entries()) {
+    const item = steps[i];
+    if (!item) continue;
+    const display = [...elements(item)].find(n => attribute(n, 'class') === 'equation');
+    const math = display ? [...elements(display)] : [];
+    check(content(item).includes(step[lang].title) && !content(item).includes('$') &&
+      math.some(n => n.tagName === 'math') &&
+      math.some(n => n.tagName === 'annotation' && content(n).trim() === step.equation.trim()),
+      path + ' check method step ' + (i + 1) + ' and its typeset equation');
   }
 }
 
@@ -328,6 +350,7 @@ for (const name of files) {
     for (const link of ['#method', '#results', publications[study.id].url, code[study.id]].filter(Boolean)) {
       check(shortcuts?.includes(link), path + ' missing shortcut ' + link);
     }
+    checkMethod(path, lang, study.id, nodes);
     checkResults(path, lang, study.id, nodes.find(n => attribute(n, 'id') === 'results'));
   }
   check(title && !titles.has(title), path + ' missing or duplicate page title');

@@ -1,0 +1,86 @@
+---
+import { renderToString } from 'katex';
+import 'katex/dist/katex.min.css';
+import { methods } from '../data/methods';
+import type { Language, Study } from '../data/studies';
+import Icon from './Icon.astro';
+
+interface Props { lang: Language; study: Study }
+const { lang, study } = Astro.props;
+const method = methods[study.id];
+const steps = method.steps.map(step => ({ ...step[lang], equation: step.equation }));
+const source = study.id === 'sensors' ? 'Preprint' : 'Paper';
+const range = method.section.includes('–');
+const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 'Sections' : 'Section');
+---
+<section class="method" id="method" aria-labelledby="method-title">
+  <header>
+    <h2 id="method-title">{method.heading[lang]}</h2>
+    <a class="text-link" href={method.source}>
+      {source} · {section} {method.section}
+      <Icon name="external" size={16} />
+    </a>
+  </header>
+  <p class="intro">{method.intro[lang]}</p>
+  <ol role="list">
+    {steps.map(({title, body, equation, note}, index) => (
+      <li>
+        <div class="instruction">
+          <h3><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</h3>
+          <p>{body.split('$').map((part, i) => i % 2 ? <Fragment set:html={renderToString(part)} /> : part)}</p>
+        </div>
+        <div class="calculation">
+          <div class="equation" set:html={renderToString(equation, { displayMode: true })} />
+          <p>{note.split('$').map((part, i) => i % 2 ? <Fragment set:html={renderToString(part)} /> : part)}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .method {
+    border-top: var(--rule);
+    padding-block: clamp(2.5rem, 4.5vw, 4.2rem) clamp(1rem, 2vw, 2rem);
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+  h2 { font-size: clamp(1.7rem, 2.45vw, 2.3rem); }
+  header a { font-size: .96rem; }
+  .intro {
+    margin-top: .75rem;
+    max-width: 76ch;
+    font-size: clamp(1.08rem, 1.32vw, 1.22rem);
+    line-height: 1.6;
+  }
+  ol { margin-top: 2rem; }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    gap: 1rem 7%;
+    align-items: center;
+    border-top: var(--rule);
+    padding-block: clamp(1.7rem, 2.65vw, 2.5rem);
+    break-inside: avoid;
+  }
+  h3 { display: flex; align-items: baseline; gap: .85rem; font-size: clamp(1.25rem, 1.7vw, 1.55rem); letter-spacing: -.02em; }
+  h3 span { flex: none; color: var(--teal); font: 400 .93rem var(--mono); letter-spacing: 0; }
+  .instruction p { margin-top: .65rem; font-size: clamp(1.04rem, 1.24vw, 1.15rem); line-height: 1.6; }
+  .calculation { border-left: 2px solid var(--hairline); padding-left: clamp(1.25rem, 3vw, 2.75rem); }
+  .equation { color: var(--teal-dark); font-size: clamp(1rem, 1.3vw, 1.25rem); overflow-x: auto; }
+  .equation :global(.katex-display) { margin: .35rem 0 .55rem; }
+  .equation :global(.katex-display > .katex) { text-align: left; }
+  .calculation p { font-size: clamp(.97rem, 1.12vw, 1.05rem); line-height: 1.55; }
+  p :global(.katex) { font-size: 1.08em; color: var(--ink); }
+  @media (max-width: 1080px) {
+    li { column-gap: 4%; }
+  }
+  @media (max-width: 900px) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    .calculation, .instruction { max-width: 67ch; }
+    .intro { margin-top: .4rem; }
+    ol { margin-top: 1.5rem; }
+  }
+  @media (max-width: 520px) {
+    .calculation { padding-left: .85rem; }
+    .equation { font-size: clamp(.86rem, 4vw, 1rem); }
+  }
+</style>

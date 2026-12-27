@@ -1,6 +1,7 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import Icon from '../../../components/Icon.astro';
+import Method from '../../../components/Method.astro';
 import StudyFigures from '../../../components/StudyFigures.astro';
 import { code, publications, studyVenue } from '../../../data/publications';
 import { languages, home, studies, urlFor, type Study, type Language } from '../../../data/studies';
@@ -60,18 +61,15 @@ const Evidence = { flow: Flow, sensors: Sensors, rendering: Rendering, depth: De
     </header>
     {sensors && <StudyFigures {lang} {study} part="further" />}
     <StudyFigures {lang} {study} />
-    <div class:list={['study-grid', { 'flow-grid': study.id === 'flow' }]}>
-      <section class="study-part" id="method">
-        <h2>{text.method.heading}</h2>
-        {text.method.paragraphs.map(p => <p>{p}</p>)}
-      </section>
-      <section class="evidence" id="results" aria-labelledby="results-title">
-        <h2 id="results-title">{text.results}</h2>
-        <Evidence lang={lang} />
-      </section>
-      <section class="study-part discussion">
+    <Method {lang} {study} />
+    <div class="study-grid" id="results">
+      <section class="study-part">
         <h2>{text.discussion.heading}</h2>
         {text.discussion.paragraphs.map(p => <p>{p}</p>)}
+      </section>
+      <section class="evidence" aria-labelledby="results-title">
+        <h2 id="results-title">{text.results}</h2>
+        <Evidence lang={lang} />
       </section>
     </div>
     {text.memorial && <StudyFigures {lang} {study} part="memorial" />}

@@ -34,7 +34,8 @@ The npm overrides are scoped to SVGO 4.1.0, which Astro uses at build time. They
 | What to change | Where |
 | --- | --- |
 | Introductions, biography, timeline, contact and navigation | [src/data/copy.ts](src/data/copy.ts) |
-| Study order, slugs, questions, contributions, methods and scope in both languages | [src/data/studies.ts](src/data/studies.ts) |
+| Study order, slugs, contributions, figure explanations and results discussions | [src/data/studies.ts](src/data/studies.ts) |
+| Method steps, equations, bilingual explanations and paper sections | [src/data/methods.ts](src/data/methods.ts) and [src/components/Method.astro](src/components/Method.astro) |
 | Shared publication metadata, author order and approved links | [src/data/publications.ts](src/data/publications.ts) |
 | Experimental values used by both languages | [src/data/measurements.ts](src/data/measurements.ts) |
 | Published panels, pairings, alt text and captions | [src/data/media.ts](src/data/media.ts) and [src/assets/papers](src/assets/papers) |
@@ -55,7 +56,7 @@ The title page of the 2019 Lipschitz work identifies it as a master’s thesis, 
 ### Add a first-author study
 
 1. Add the publication as above and include its ID in `StudyId`. Add a public code link only with the author’s approval. The point-cloud implementation stays unlinked.
-2. Add the matching ID, one shared slug and both translations to `studies.ts`. Array order controls the work list and the next-study link. Keep individual implementation work separate from the team’s findings.
+2. Add the matching ID, one shared slug and both translations to `studies.ts`. Array order controls the work list and the next-study link. Keep individual implementation work separate from the team’s findings. Add the method under the same ID in `methods.ts`. Each step shares one TeX equation across both languages. Use `$...$` for inline math in the body and note. Link the source and identify the relevant paper section.
 3. Store measurements once in `measurements.ts` with a paper and table reference. Add a localized results component under `src/components/evidence/` and register it in the `Evidence` map in `src/pages/[...lang]/work/[slug].astro`. The same route generates both languages. Include the baseline, dataset, units, scope and an accessible static view.
 4. Register the original figure in `figureSources`, then add the image or comparison and `workImages` entry in `media.ts`. Only compare aligned views with a known source and permission. For a single figure, follow the plot in the 2019 study. Register the appropriate figure count and data checks in `scripts/check-site.mjs`.
 5. Add the study to `figures` in `src/social/card.ts`. Choose a single figure or two aligned views for a split comparison. The build generates both sharing cards and both sitemap entries automatically.
@@ -101,7 +102,7 @@ The author supplied permission to use these figures. Each figure number links to
 3. Import the images into [media.ts](src/data/media.ts). A pair has a source ID, translated title and description, two frames with labels and alt text, and an optional shared color scale. [Home.astro](src/components/Home.astro) selects the opening pair and work thumbnails. [StudyFigures.astro](src/components/StudyFigures.astro) selects the detail views and supplemental panels.
 4. [Comparison.astro](src/components/Comparison.astro) rejects mismatched sizes and duplicate paths. Verify that subject, viewpoint, registration, displayed scale and experimental conditions actually match. Test both divider endpoints with a pointer and a keyboard in both languages. Check the static view without scripts. Run `npm run test`.
 
-DM Sans and IBM Plex Mono are served from the build. Their licences are in [public/licenses](public/licenses).
+KaTeX renders equations to HTML and MathML at build time. Readers need no JavaScript to see the equations. DM Sans, IBM Plex Mono and the KaTeX fonts are served locally. The licences are in [public/licenses](public/licenses).
 
 ## Public URL and sharing previews
 
