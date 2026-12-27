@@ -21,7 +21,6 @@ export const copy = {
     bio: [
       'How much can a neural network recover from a handful of pixels? I work on both sides of that question, from where a camera takes its measurements to how a model interprets them.',
       'During my PhD at the University of Siegen, I built a camera simulator in PyTorch so we could train a network and learn the sensor’s pixel layout together. I also trained a network to correct depth maps and wrote a real-time point cloud renderer in C++ and OpenGL.',
-      'At Siegen I designed and taught an annual C++, Qt and OpenGL course and supervised bachelor’s and master’s theses.',
     ],
     languages: 'My native language is German. I also work in English.',
     timelineLabel: 'Experience and education at the University of Siegen',
@@ -34,6 +33,8 @@ export const copy = {
     ],
     cv: 'Download CV',
     publications: 'Publications',
+    teaching: 'Teaching & mentoring',
+    teachingDescription: 'At the University of Siegen, I designed and taught an annual programming lab in C++, Qt and OpenGL for about ten students. I supervised two bachelor’s theses and one master’s thesis and co-supervised two more.',
     location: 'I’m based in Siegen, Germany.',
     interest: 'I’m interested in remote R&D projects and engineering roles.',
     github: 'GitHub profile',
@@ -72,7 +73,6 @@ export const copy = {
     bio: [
       'Wie viel kann ein neuronales Netz aus wenigen Pixeln rekonstruieren? Mich interessiert, wie die Abtastung einer Szene beeinflusst, was ein Netz aus den Messdaten lernen kann.',
       'Während meiner Promotion an der Universität Siegen habe ich in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir beim Training eines Netzes auch die Pixelanordnung des Sensors optimieren. Außerdem habe ich ein Netz zur Korrektur von Tiefenbildern trainiert und in C++ und OpenGL einen Echtzeit-Renderer für Punktwolken geschrieben.',
-      'In Siegen habe ich das jährliche Programmierpraktikum zu C++, Qt und OpenGL konzipiert und geleitet sowie Bachelor- und Masterarbeiten betreut.',
     ],
     languages: 'Meine Muttersprache ist Deutsch. Ich arbeite auch auf Englisch.',
     timelineLabel: 'Berufserfahrung und Abschlüsse an der Universität Siegen',
@@ -85,6 +85,8 @@ export const copy = {
     ],
     cv: 'Lebenslauf herunterladen',
     publications: 'Publikationen',
+    teaching: 'Lehre und Betreuung',
+    teachingDescription: 'An der Universität Siegen habe ich ein Programmierpraktikum zu C++, Qt und OpenGL konzipiert und jährlich für rund zehn Studierende geleitet. Ich habe zwei Bachelorarbeiten und eine Masterarbeit betreut und zwei weitere Abschlussarbeiten mitbetreut.',
     location: 'Ich lebe in Siegen.',
     interest: 'Ich interessiere mich für F&E-Projekte und Festanstellungen in der Entwicklung, bevorzugt remote.',
     github: 'GitHub-Profil',

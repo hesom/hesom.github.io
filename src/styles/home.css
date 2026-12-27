@@ -61,7 +61,7 @@
   font-size: clamp(1.45rem, 2.06vw, 1.94rem);
   transition: color .2s ease;
 }
-.work-link p, .bio p {
+.work-link p, .bio p, .teaching p {
   font-size: clamp(1.02rem, 1.26vw, 1.155rem);
   line-height: 1.6;
   letter-spacing: -.008em;
@@ -142,6 +142,15 @@
 .citation strong { font-weight: 580; color: var(--ink); }
 .citation .journal { font-size: .95rem; color: var(--text); }
 .journal .text-link { display: flex; width: fit-content; font-size: .93rem; gap: .42rem; min-height: 34px; margin-top: .25rem; }
+.teaching {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 1rem 2%;
+  align-items: baseline;
+  padding-block: calc(var(--section-pad) * .75);
+}
+.teaching h2 { font-size: clamp(1.6rem, 2.45vw, 2.25rem); }
+.teaching p { max-width: 62ch; }
 
 @media (max-width: 1120px) {
   .intro h1 { font-size: 6.55vw; }
@@ -182,6 +191,7 @@
   .work-arrow { padding-right: 0; }
   .work-arrow svg { width: 23px; height: 25px; }
   .about { display: block; }
+  .teaching { grid-template-columns: 1fr; }
   .availability { font-size: .9rem; margin-top: 1rem; }
   .timeline { margin-top: 2rem; }
   .bio h2 + p { margin-top: 1.35rem; }
