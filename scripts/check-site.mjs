@@ -311,7 +311,10 @@ for (const name of files) {
     check(attribute(demo, 'href') === mount + urlFor(lang, studies.find(item => item.id === 'rendering')),
       path + ' missing link from Dragon to rendering study');
     check(anchors.includes(scholar), path + ' missing Scholar profile');
-    check(anchors.includes(l2s.url), path + ' missing Learning to Sense research unit link');
+    const bio = nodes.find(n => attribute(n, 'class') === 'bio');
+    const bioLinks = bio ? [...elements(bio)].filter(n => n.tagName === 'a').map(n => attribute(n, 'href')) : [];
+    check(bioLinks.includes(l2s.url) && bioLinks.includes(publications.sensors.url),
+      path + ' missing research unit or sensor layout paper in the biography');
     check(content(tags('body')[0]).includes('Outlier Removal'), path + ' missing Outlier Removal caption');
   }
   check(!nodes.some(n => attribute(n, 'id') === 'services'), path + ' obsolete section');

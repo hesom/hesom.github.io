@@ -1,3 +1,5 @@
+import { publications } from './publications.ts';
+
 export const sections = ['work', 'about', 'publications', 'contact'] as const;
 
 export const l2s = {
@@ -24,15 +26,20 @@ export const copy = {
     about: 'About me',
     availability: 'Open to remote R&D projects and engineering roles.',
     bio: [
-      'How much can a neural network recover from a handful of pixels? I work on both sides of that question, from where a camera takes its measurements to how a model interprets them.',
-      'During my PhD at the University of Siegen, I built a camera simulator in PyTorch so we could train a network and learn the sensor’s pixel layout together. I also trained a network to correct depth maps and wrote a real-time point cloud renderer in C++ and OpenGL.',
+      ['How much can a neural network recover from a handful of pixels? I work on both sides of that question, from where a camera takes its measurements to how a model interprets them.'],
+      [
+        'During my PhD at the University of Siegen, I worked closely with the ', l2s,
+        ' research unit. I built a camera simulator in PyTorch so we could train a neural network and learn the sensor’s pixel layout together. Our ',
+        { label: 'paper on sensor layouts', url: publications.sensors.url },
+        ' was a milestone for the group.',
+      ],
+      ['I also trained a network to correct depth maps and wrote a real-time point cloud renderer in C++ and OpenGL.'],
     ],
     languages: 'My native language is German. I also work in English.',
     timelineLabel: 'Experience and education at the University of Siegen',
     timeline: [
       ['Jul 2026', 'Doctorate, Dr. rer. nat.', 'Sensor optimization and image enhancement'],
-      ['Jun 2019 – Jul 2026', 'Doctoral researcher', 'Computer Graphics Group, full-time',
-        { prefix: 'Member of DFG Research Unit 5336', ...l2s }],
+      ['Jun 2019 – Jul 2026', 'Doctoral researcher', 'Computer Graphics Group, full-time'],
       ['May 2019', 'MSc in Computer Science', 'Visual Computing'],
       ['2017 – 2019', 'Student research assistant', 'Time-of-flight camera simulation and optical flow'],
       ['Oct 2016', 'BSc in Computer Science', 'Minor in Mathematics'],
@@ -77,15 +84,20 @@ export const copy = {
     about: 'Über mich',
     availability: 'Offen für F&E-Projekte und Stellen in der Entwicklung, bevorzugt remote.',
     bio: [
-      'Wie viel kann ein neuronales Netz aus wenigen Pixeln rekonstruieren? Mich interessiert, wie die Abtastung einer Szene beeinflusst, was ein Netz aus den Messdaten lernen kann.',
-      'Während meiner Promotion an der Universität Siegen habe ich in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir beim Training eines Netzes auch die Pixelanordnung des Sensors optimieren. Außerdem habe ich ein Netz zur Korrektur von Tiefenbildern trainiert und in C++ und OpenGL einen Echtzeit-Renderer für Punktwolken geschrieben.',
+      ['Wie viel kann ein neuronales Netz aus wenigen Pixeln rekonstruieren? Mich interessiert, wie die Abtastung einer Szene beeinflusst, was ein Netz aus den Messdaten lernen kann.'],
+      [
+        'Während meiner Promotion an der Universität Siegen habe ich eng mit der Forschungsgruppe ', l2s,
+        ' zusammengearbeitet. Ich habe in PyTorch einen Kamerasimulator entwickelt. Damit konnten wir beim Training eines neuronalen Netzes auch die Pixelanordnung des Sensors optimieren. Unsere ',
+        { label: 'Publikation zu Sensorlayouts', url: publications.sensors.url },
+        ' war ein Meilenstein für die Forschungsgruppe.',
+      ],
+      ['Außerdem habe ich ein Netz zur Korrektur von Tiefenbildern trainiert und in C++ und OpenGL einen Echtzeit-Renderer für Punktwolken geschrieben.'],
     ],
     languages: 'Meine Muttersprache ist Deutsch. Ich arbeite auch auf Englisch.',
     timelineLabel: 'Berufserfahrung und Abschlüsse an der Universität Siegen',
     timeline: [
       ['Juli 2026', 'Promotion, Dr. rer. nat.', 'Sensoroptimierung und Bildverbesserung'],
-      ['Juni 2019 – Juli 2026', 'Wissenschaftlicher Mitarbeiter', 'Computergraphik, Vollzeit',
-        { prefix: 'Mitglied der DFG-Forschungsgruppe 5336', ...l2s }],
+      ['Juni 2019 – Juli 2026', 'Wissenschaftlicher Mitarbeiter', 'Computergraphik, Vollzeit'],
       ['Mai 2019', 'M.Sc. Informatik', 'Visual Computing'],
       ['2017 – 2019', 'Studentische Hilfskraft', 'Simulation von Time-of-Flight-Kameras und Optical Flow'],
       ['Okt. 2016', 'B.Sc. Informatik', 'Nebenfach Mathematik'],

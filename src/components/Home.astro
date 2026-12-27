@@ -63,21 +63,19 @@ const recentCount = 5;
     <section id="about" class="section about" aria-labelledby="about-title">
       <div class="bio">
         <h2 id="about-title">{t.about}</h2>
-        {t.bio.map(paragraph => <p>{paragraph}</p>)}
+        {t.bio.map(paragraph => (
+          <p>{paragraph.map(part => typeof part === 'string' ? part : <a href={part.url}>{part.label}</a>)}</p>
+        ))}
         <p>{t.languages}</p>
         <a class="button cv-download" download href={sitePath(cvPaths[lang])}>
           <Icon name="download" size={18} /> {t.cv} (PDF)
         </a>
       </div>
       <ol class="timeline" aria-label={t.timelineLabel}>
-        {t.timeline.map(([date, title, detail, affiliation]) => (
+        {t.timeline.map(([date, title, detail]) => (
           <li>
             <span class="years">{date}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-              {affiliation && <p>{affiliation.prefix} <a href={affiliation.url}>{affiliation.label}</a></p>}
-            </div>
+            <div><h3>{title}</h3><p>{detail}</p></div>
           </li>
         ))}
       </ol>
