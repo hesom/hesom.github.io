@@ -53,7 +53,7 @@ export const studies: Study[] = [
       teaser: 'I implemented FlowADMM in PyTorch to restore images with a pretrained flow model. Here it estimates the shape of a cat’s ear from one pixel in sixteen.',
       contribution: 'I implemented FlowADMM in PyTorch and wrote the experiment scripts for CelebA and AFHQ-Cat.',
       outcome: `Across five tasks on each dataset, FlowADMM achieved the highest PSNR in ${flowBest('psnr')} of ${flowScores.length} comparisons and the highest SSIM in ${flowBest('ssim')} of ${flowScores.length}.`,
-      lead: 'We kept one pixel out of every sixteen and added noise. How much of the original image can we recover from those samples?',
+      lead: 'FlowADMM uses a pretrained flow model to reduce blur, fill in missing regions and increase image resolution.',
       figure: {
         heading: 'One sample per 4 × 4 block',
         paragraphs: [
@@ -84,7 +84,7 @@ export const studies: Study[] = [
       teaser: 'Ich habe FlowADMM in PyTorch implementiert. Ein vortrainiertes Flow-Modell hilft dabei, die Kontur des Katzenohrs aus nur einem von 16 Pixeln zu schätzen.',
       contribution: 'Ich habe FlowADMM in PyTorch implementiert und die Skripte für die Experimente mit CelebA und AFHQ-Cat geschrieben.',
       outcome: `Bei fünf Aufgaben pro Datensatz erreichte FlowADMM in ${flowBest('psnr')} von ${flowScores.length} Vergleichen den höchsten PSNR-Wert und in ${flowBest('ssim')} von ${flowScores.length} den höchsten SSIM-Wert.`,
-      lead: 'Für dieses Experiment haben wir von je 16 Pixeln eines behalten und Rauschen hinzugefügt. Wie viel vom ursprünglichen Bild lässt sich daraus noch rekonstruieren?',
+      lead: 'FlowADMM nutzt ein vortrainiertes Flow-Modell, um Unschärfe zu reduzieren, fehlende Bildbereiche zu ergänzen und die Auflösung zu erhöhen.',
       figure: {
         heading: 'Ein Messwert pro 4 × 4 Pixel',
         paragraphs: [
@@ -120,7 +120,7 @@ export const studies: Study[] = [
       teaser: 'I built a differentiable camera simulator. Trained with a segmentation network, the sensor learned to place more pixels near the horizon.',
       contribution: 'I wrote a PyTorch layer with custom forward and backward passes to train the sensor layout and segmentation network together.',
       outcome: `On Cityscapes at ${sensor.size} pixels, the learned rectangular grid improved PSPNet’s mIoU by ${gain} percentage points over a uniform grid.`,
-      lead: 'A distant pedestrian can be just a few pixels tall. Can a network learn where to place those pixels without increasing their number?',
+      lead: 'We optimized pixel placement for street scene segmentation while keeping the total number of pixels fixed.',
       figure: {
         heading: 'Why the bird looks bigger',
         paragraphs: [
@@ -156,7 +156,7 @@ export const studies: Study[] = [
       teaser: 'Ich habe einen differenzierbaren Kamerasimulator entwickelt. Beim gemeinsamen Training mit dem Segmentierungsnetz lernte der Sensor, mehr Pixel am Horizont zu platzieren.',
       contribution: 'Ich habe einen PyTorch-Layer mit eigenem Forward- und Backward-Pass geschrieben. Damit lassen sich Sensorlayout und Netz gemeinsam trainieren.',
       outcome: `Auf Cityscapes erzielte PSPNet bei ${sensor.size} Pixeln mit dem gelernten rechteckigen Raster eine um ${gain.replace('.', ',')} Prozentpunkte höhere mIoU als mit dem gleichmäßigen Raster.`,
-      lead: 'Ein Fußgänger am Horizont ist oft nur wenige Pixel hoch. Kann ein Netz lernen, die vorhandenen Pixel besser zu verteilen?',
+      lead: 'Wir haben die Pixelanordnung für die Segmentierung von Straßenszenen optimiert, ohne die Pixelzahl zu erhöhen.',
       figure: {
         heading: 'Warum der Vogel größer erscheint',
         paragraphs: [
@@ -197,7 +197,7 @@ export const studies: Study[] = [
       teaser: 'I trained a network to correct depth maps using surface orientation. On NYU Depth v2, mean depth RMSE fell by about 3% to 20% across five backbones.',
       contribution: 'I developed and trained the refinement network to correct depth estimates while keeping the original network’s weights fixed.',
       outcome: `On 654 NYU Depth v2 test images, the study reported a drop in mean depth RMSE of about 3% to 20%, depending on the backbone.`,
-      lead: 'A few centimetres of error at the edge of a desk can turn a sharp step in depth into a slope. A surface normal tells us which way the tabletop faces, giving us another way to estimate where it ends.',
+      lead: 'The network estimates surface orientation directly from the depth map and uses it to correct depth errors.',
       figure: {
         heading: 'A desk in NYU Depth v2',
         paragraphs: [
@@ -227,7 +227,7 @@ export const studies: Study[] = [
       teaser: 'Ich habe ein Netz trainiert, das Tiefenbilder anhand der Oberflächenorientierung korrigiert. Auf NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) je nach Backbone um rund 3 % bis 20 %.',
       contribution: 'Ich habe das Netz zur Korrektur der Tiefenwerte entwickelt und trainiert. Die Gewichte des ursprünglichen Netzes blieben dabei fest.',
       outcome: `Auf 654 Testbildern aus NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) laut Studie je nach Backbone um rund 3 % bis 20 %.`,
-      lead: 'An einer Tischkante springt die Tiefe abrupt. Schon wenige Zentimeter Fehler können daraus im Tiefenbild eine Schräge machen. Die Normale der Tischplatte verrät uns, wie die Fläche im Raum liegt.',
+      lead: 'Das Netz schätzt die Ausrichtung der Oberflächen direkt aus dem Tiefenbild und korrigiert damit die Tiefenwerte.',
       figure: {
         heading: 'Ein Schreibtisch im Tiefenbild',
         paragraphs: [
@@ -262,7 +262,7 @@ export const studies: Study[] = [
       teaser: 'A stray point can hide the surface behind it. I built an OpenGL renderer that keeps several candidate depths per pixel.',
       contribution: 'I wrote the renderer and shaders from scratch in C++, OpenGL and GLSL and optimized the rendering passes with RenderDoc.',
       outcome: `On a ${memorial.gpu}, the renderer displayed all ${memorial.points.toLocaleString('en')} points of the Memorial scan in real time at ${memorial.resolution} pixels.`,
-      lead: 'A depth buffer normally keeps the closest sample. In a noisy scan, that sample might be floating in front of the object. Once it wins the depth test, the renderer can lose the surface we wanted to see.',
+      lead: 'The GPU filters outliers during rendering by grouping points into depth intervals at each pixel.',
       figure: {
         heading: 'The magazine in the Table scene',
         paragraphs: [
@@ -309,7 +309,7 @@ export const studies: Study[] = [
       teaser: 'Ein einzelner Messfehler kann die Oberfläche dahinter verdecken. Mein OpenGL-Renderer hält deshalb pro Pixel mehrere Tiefenbereiche fest.',
       contribution: 'Ich habe den Renderer und die Shader in C++, OpenGL und GLSL selbst geschrieben und die Renderpässe mit RenderDoc optimiert.',
       outcome: `Auf einer ${memorial.gpu} stellte der Renderer die ${memorial.points.toLocaleString('de')} Punkte der Szene Memorial bei ${memorial.resolution} Pixeln in Echtzeit dar.`,
-      lead: 'Der Tiefentest entscheidet normalerweise zugunsten des vordersten Punkts. Bei verrauschten Scans kann genau dieser Punkt ein Ausreißer sein. Die eigentliche Oberfläche dahinter geht beim Rendern verloren.',
+      lead: 'Die GPU filtert Ausreißer beim Rendern, indem sie die Punkte pro Pixel in Tiefenintervalle einteilt.',
       figure: {
         heading: 'Die Zeitschrift in der Szene „Table“',
         paragraphs: [
@@ -361,7 +361,7 @@ export const studies: Study[] = [
       teaser: 'We used a pretrained denoiser to undo blur. The image started getting worse while the optimizer was still making progress.',
       contribution: 'We tested when to stop a reconstruction using the estimated noise level, without access to the clean image.',
       outcome: `For deblurring the House image, lowering the stopping threshold β from ${early.beta} to ${late.beta} raised PSNR from ${early.deblur} to ${late.deblur} dB.`,
-      lead: 'In this deblurring experiment, the best image appears well before the last iteration. The optimization is still making progress when the reconstruction starts to get worse.',
+      lead: 'In our deblurring experiment, the reconstruction error began to rise while the objective function continued to decrease.',
       figure: {
         heading: 'The peak before convergence',
         paragraphs: [
@@ -392,7 +392,7 @@ export const studies: Study[] = [
       teaser: 'Wir haben mit einem vortrainierten Denoiser unscharfe Bilder rekonstruiert. Die Bildqualität nahm schon wieder ab, während die Optimierung noch Fortschritte machte.',
       contribution: 'Wir haben untersucht, wie sich der Abbruchzeitpunkt ohne Referenzbild aus der geschätzten Rauschstärke bestimmen lässt.',
       outcome: `Beim Deblurring des Testbilds House stieg der PSNR-Wert von ${early.deblur.toLocaleString('de')} auf ${late.deblur.toLocaleString('de')} dB, als wir die Schwelle β von ${early.beta} auf ${late.beta.toLocaleString('de')} senkten.`,
-      lead: 'Im Deblurring-Experiment ist das beste Bild schon lange vor der letzten Iteration erreicht. Die Optimierung macht danach noch Fortschritte, die Bildqualität nimmt aber wieder ab.',
+      lead: 'Beim Deblurring nahm der Rekonstruktionsfehler wieder zu, obwohl der Wert der Zielfunktion weiter sank.',
       figure: {
         heading: 'Zwei Verfahren, zwei Maxima',
         paragraphs: [
