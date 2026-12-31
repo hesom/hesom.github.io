@@ -308,13 +308,19 @@ function checkPublications(path, lang, nodes) {
     path + ' missing sensor layout teaser');
 }
 
+// Search Console checks this plain-text file at the site root, outside the sitemap.
+const verification = 'googlef6511f45c9c3ca83.html';
+check(files.includes(verification) &&
+  readFileSync(join(directory, verification), 'utf8') === 'google-site-verification: ' + verification,
+  'Missing or invalid Google Search Console verification file');
+
 for (const name of files) {
   if (name.endsWith('.css')) cssUrls(readFileSync(join(directory, name), 'utf8'), '/' + name);
   if (/\.pdf$/i.test(name)) {
     check(permittedPdfs.includes(name), 'Unapproved PDF path ' + name);
     check(readFileSync(join(directory, name)).subarray(0, 5).toString() === '%PDF-', 'Invalid PDF ' + name);
   }
-  if (!name.endsWith('.html')) continue;
+  if (!name.endsWith('.html') || name === verification) continue;
   const path = '/' + name.replace(/index\.html$/, '');
   const raw = readFileSync(join(directory, name), 'utf8');
   const nodes = [...elements(parse(raw))];
