@@ -9,6 +9,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
+    "deploy": "sh scripts/deploy.sh",
     "check": "astro check",
     "check:site": "node scripts/check-site.mjs",
     "test": "npm run check && npm run build && npm run check:site"

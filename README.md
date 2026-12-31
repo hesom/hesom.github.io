@@ -1,6 +1,6 @@
 # Hendrik Sommerhoff’s portfolio
 
-Astro and TypeScript build a home page and five research studies in each language, twelve pages in all. English starts at `/` and German at `/de/`. The site runs from static files, with no server API, analytics, third-party embeds or remote fonts. Nothing in this project publishes the site.
+Astro and TypeScript build a home page and five research studies in each language, twelve pages in all. English starts at `/` and German at `/de/`. The site runs from static files, with no server API, analytics, third-party embeds or remote fonts.
 
 ## Run locally
 
@@ -105,6 +105,14 @@ The author supplied permission to use these figures. Each figure number links to
 4. [Comparison.astro](src/components/Comparison.astro) rejects mismatched sizes and duplicate paths. Verify that subject, viewpoint, registration, displayed scale and experimental conditions actually match. Test both divider endpoints with a pointer and a keyboard in both languages. Check the static view without scripts. Run `npm run test`.
 
 KaTeX renders equations to HTML and MathML at build time. Readers need no JavaScript to see the equations. DM Sans, IBM Plex Mono and the KaTeX fonts are served locally. The licences are in [public/licenses](public/licenses).
+
+## Publish to GitHub Pages
+
+The portfolio is live at [hesom.github.io](https://hesom.github.io/). GitHub Pages serves the root of the [gh-pages branch](https://github.com/hesom/hesom.github.io/tree/gh-pages). Keep the Astro source and its commit history on local `main`. Back up that source separately.
+
+Commit edits on `main`, then run `npm run deploy` to publish them. This runs the production checks, compares `dist/` with the published files and pushes a new site commit only when the files differ. It uses GitHub CLI credentials for `hesom` and a GitHub no-reply address. Check the [Pages deployment](https://github.com/hesom/hesom.github.io/actions) after pushing.
+
+The local `pages` remote points to `https://github.com/hesom/hesom.github.io.git`. On a fresh copy of the source, restore it with `git remote add pages https://github.com/hesom/hesom.github.io.git`.
 
 ## Public URL and sharing previews
 
