@@ -9,7 +9,15 @@ import Projection from './Projection.astro';
 interface Props { lang: Language; study: Study }
 const { lang, study } = Astro.props;
 const method = methods[study.id];
-const steps = method.steps.map(step => ({ ...step[lang], equation: step.equation, illustration: step.illustration }));
+const steps = method.steps.map(({ equation, illustration, ...copy }) => ({
+  ...copy[lang],
+  illustration,
+  equation: renderToString(equation, { displayMode: true }),
+  // Keep a single MathML expression. Only the visual layout changes in narrow columns.
+  wrapped: equation.includes('\\allowbreak')
+    ? renderToString(equation.replaceAll('\\allowbreak', '\\\\&\\;'), { displayMode: true, output: 'html' })
+    : null,
+}));
 const source = study.id === 'sensors' || study.id === 'flow' ? 'Preprint' : 'Paper';
 const range = method.section.includes('–');
 const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 'Sections' : 'Section');
@@ -24,14 +32,17 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
   </header>
   <p class="intro">{method.intro[lang]}</p>
   <ol role="list">
-    {steps.map(({title, body, equation, note, illustration}, index) => (
+    {steps.map(({title, body, equation, wrapped, note, illustration}, index) => (
       <li>
         <div class="instruction">
           <h3><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</h3>
           <p>{body.split('$').map((part, i) => i % 2 ? <Fragment set:html={renderToString(part)} /> : part)}</p>
         </div>
         <div class="calculation">
-          <div class="equation" set:html={renderToString(equation, { displayMode: true })} />
+          <div class="equation">
+            <div class:list={{ unwrapped: wrapped }} set:html={equation} />
+            {wrapped && <div class="wrapped" set:html={wrapped} />}
+          </div>
           <p>{note.split('$').map((part, i) => i % 2 ? <Fragment set:html={renderToString(part)} /> : part)}</p>
         </div>
         {illustration === 'projection' && <Projection {lang} />}
@@ -56,7 +67,7 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
   ol { margin-top: 2rem; }
   li {
     display: grid;
-    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    grid-template-columns: minmax(0, .93fr) minmax(min(58%, 27rem + 3vw), 1.07fr);
     gap: 1rem 7%;
     align-items: center;
     border-top: var(--rule);
@@ -67,7 +78,12 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
   h3 span { flex: none; color: var(--teal); font: 400 .93rem var(--mono); letter-spacing: 0; }
   .instruction p { margin-top: .65rem; font-size: clamp(1.04rem, 1.24vw, 1.15rem); line-height: 1.6; }
   .calculation { border-left: 2px solid var(--hairline); padding-left: clamp(1.25rem, 3vw, 2.75rem); }
-  .equation { color: var(--teal-dark); font-size: clamp(1rem, 1.3vw, 1.25rem); overflow-x: auto; }
+  .equation { container-type: inline-size; color: var(--teal-dark); font-size: clamp(1rem, 1.3vw, 1.25rem); overflow-x: auto; }
+  .wrapped { display: none; }
+  @container (width < 26.5em) {
+    .unwrapped :global(.katex-html) { display: none; }
+    .wrapped { display: block; }
+  }
   .equation :global(.katex-display) { margin: .35rem 0 .55rem; }
   .equation :global(.katex-display > .katex) { text-align: left; }
   .calculation p { padding-right: .25rem; font-size: clamp(.97rem, 1.12vw, 1.05rem); line-height: 1.55; }

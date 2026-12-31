@@ -42,8 +42,8 @@ export const methods: Record<StudyId, Method> = {
       {
         equation: tex`\begin{aligned}
           &x_{k+1}=\operatorname{prox}_{\tau F_y}(z_k-u_k)\\[3pt]
-          &\operatorname{prox}_{\tau F_y}(v)\\[-2pt]
-          &\quad=\arg\min_x\big[\tfrac12\|x-v\|_2^2+\tau F_y(x)\big]
+          &\operatorname{prox}_{\tau F_y}(v)\allowbreak
+            =\arg\min_x\big[\tfrac12\|x-v\|_2^2+\tau F_y(x)\big]
         \end{aligned}`,
         en: {
           title: 'Update the image from the data',
@@ -75,8 +75,8 @@ export const methods: Record<StudyId, Method> = {
       },
       {
         equation: tex`\begin{aligned}
-          &\hat S_t^{(N)}(x)\\
-          &\quad=\frac1N\sum_{i=1}^{N}D_t(tx+(1-t)\epsilon_i)\\[3pt]
+          &\hat S_t^{(N)}(x)\allowbreak
+            =\frac1N\sum_{i=1}^{N}D_t(tx+(1-t)\epsilon_i)\\[3pt]
           &z_{k+1}=\hat S_{t_k}^{(N_k)}(x_{k+1}+u_k)\\
           &u_{k+1}=u_k+x_{k+1}-z_{k+1}
         \end{aligned}`,
@@ -144,8 +144,8 @@ export const methods: Record<StudyId, Method> = {
             =Q_{\mathrm{int}}(\theta)+Q_{\mathrm{bound}}(\theta)\\[4pt]
           &Q_{\mathrm{int}}(\theta)=
             \int_{A_k(\theta)}\partial_\theta W_k(p,\theta)L_i(p)\,dp\\[4pt]
-          &Q_{\mathrm{bound}}(\theta)\\
-          &\;=\oint_{\partial A_k(\theta)}\!
+          &Q_{\mathrm{bound}}(\theta)\allowbreak
+            =\oint_{\partial A_k(\theta)}\!
             W_k(r,\theta)L_i(r)
             \langle\partial_\theta r,\hat n\rangle\,ds
         \end{aligned}`,
@@ -166,8 +166,8 @@ export const methods: Record<StudyId, Method> = {
             \langle\partial_\theta r,\hat n\rangle\,ds\\[4pt]
           &\frac{\partial I_k}{\partial\theta}
             =\frac{\partial_\theta f-I_k\,\partial_\theta g}{g}\\[4pt]
-          &\left.\frac{\partial I_k}{\partial\theta}\right|_{W_k=1}\\
-          &\;=\frac{1}{g}\oint_{\partial A_k(\theta)}\!
+          &\left.\frac{\partial I_k}{\partial\theta}\right|_{W_k=1}\allowbreak
+            =\frac{1}{g}\oint_{\partial A_k(\theta)}\!
             (L_i(r)-I_k)
             \langle\partial_\theta r,\hat n\rangle\,ds
         \end{aligned}`,
@@ -238,8 +238,8 @@ export const methods: Record<StudyId, Method> = {
       },
       {
         equation: tex`\begin{aligned}
-          &z^{final}=z^{initial}\\
-          &\quad+\mathcal N_3(z^{normal}\circ n^{final}\circ z^{initial})
+          &z^{final}=z^{initial}\allowbreak
+            +\mathcal N_3(z^{normal}\circ n^{final}\circ z^{initial})
         \end{aligned}`,
         en: {
           title: 'Learn a correction to the original depth',
@@ -337,8 +337,8 @@ export const methods: Record<StudyId, Method> = {
       },
       {
         equation: tex`\begin{aligned}
-          &C(\gamma,\nabla E(u_k))=\big\{d:\,\\
-          &\quad\langle d,\nabla E(u_k)\rangle
+          &C(\gamma,\nabla E(u_k))=\big\{d:\,\allowbreak
+            \langle d,\nabla E(u_k)\rangle
             \geq\gamma\|\nabla E(u_k)\|\big\}\\[4pt]
           &d=u_k-G(\rho(u_k;\tau))\\
           &d_k=\operatorname{proj}_{C(\gamma,\nabla E(u_k))}(d)
