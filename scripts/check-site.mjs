@@ -433,6 +433,9 @@ for (const lang of languages) {
   check(files.includes(cvPaths[lang].slice(1)), 'Missing public CV ' + cvPaths[lang]);
 }
 
+const robots = readFileSync(join(directory, 'robots.txt'), 'utf8');
+check(robots.split(/\r?\n/).includes('Sitemap: ' + publicUrl('/sitemap.xml')),
+  'robots.txt must advertise the public sitemap URL');
 const sitemap = readFileSync(join(directory, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 check(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') &&
