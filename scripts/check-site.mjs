@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { parse } from 'parse5';
 import { languages, home, studies, urlFor } from '../src/data/studies.ts';
-import { publications, code, github, linkedin, scholar, references, figureSources } from '../src/data/publications.ts';
+import { publications, studyLabel, code, github, linkedin, scholar, references, figureSources } from '../src/data/publications.ts';
 import { cvPaths } from '../src/data/cv.ts';
 import { l2s } from '../src/data/copy.ts';
 import { methods } from '../src/data/methods.ts';
@@ -303,6 +303,10 @@ function checkPublications(path, lang, nodes) {
     [...elements(older)].filter(n => attribute(n, 'class') === 'citation').length === rows.length - 5,
     path + ' expected five recent publications and an expandable archive');
   const work = nodes.filter(n => attribute(n, 'class') === 'work-link');
+  check(work.length === studies.length && work.every((row, i) => {
+    const heading = [...elements(row)].find(n => n.tagName === 'h3');
+    return heading && content(heading) === studyLabel(studies[i].id);
+  }), path + ' check selected paper titles');
   const sensor = work[studies.findIndex(item => item.id === 'sensors')];
   check(sensor && [...elements(sensor)].some(n => n.tagName === 'img' && attribute(n, 'src')?.includes('sensor-curvilinear.')),
     path + ' missing sensor layout teaser');
@@ -355,6 +359,7 @@ for (const name of files) {
   check(!nodes.some(n => attribute(n, 'id') === 'services'), path + ' obsolete section');
   if (study || path === home(lang)) checkFigures(path, lang, study?.id, nodes);
   if (study && languages.includes(lang)) {
+    check(tags('h1').some(n => content(n) === publications[study.id].title), path + ' expected full paper title');
     const summary = nodes.find(n => attribute(n, 'class') === 'study-summary');
     check([study[lang].contribution, study[lang].outcome].every(line => content(summary).includes(line)),
       path + ' missing study summary');

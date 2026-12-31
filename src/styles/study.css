@@ -22,7 +22,7 @@
 .study-heading h1 {
   font-size: clamp(3rem, 4.64vw, 4.34rem);
   line-height: 1.07;
-  max-width: 26ch;
+  max-width: 32ch;
 }
 .study-heading p {
   font-size: clamp(1.17rem, 1.58vw, 1.47rem);
@@ -126,7 +126,7 @@
   .study-heading { padding-top: 1rem; }
   .study-summary { grid-template-columns: 1fr; gap: .75rem; margin-top: 1.25rem; }
   .study-summary dt { margin-bottom: .12rem; }
-  .study-heading h1 { font-size: clamp(2rem, 8.6vw, 3.2rem); line-height: 1.09; text-wrap: balance; }
+  .study-heading h1 { font-size: clamp(1.75rem, 7.6vw, 3rem); line-height: 1.09; }
   .study-heading p { font-size: 1.12rem; margin-top: 1.15rem; }
   .study-index { margin-top: .65rem; font-size: clamp(.82rem, 3.95vw, .98rem); }
   .study-intro-links .text-link { font-size: .86rem; gap: .35rem; }
@@ -140,7 +140,4 @@
   .next-study span:first-child { grid-column: 1/-1; }
   .next-study svg { width: 22px; }
   .next-study span + span { overflow-wrap: anywhere; }
-}
-@media (max-width: 365px) {
-  .study-heading h1:lang(de) { hyphens: auto; }
 }

@@ -1,7 +1,7 @@
 ---
 import { copy } from '../data/copy';
 import { contactEmail } from '../data/config';
-import { github, linkedin } from '../data/publications';
+import { github, linkedin, studyLabel } from '../data/publications';
 import Metadata from '../components/Metadata.astro';
 import { sitePath, type Language, type Study } from '../data/studies';
 import Header from '../components/Header.astro';
@@ -11,7 +11,9 @@ import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-standard-norm
 interface Props { lang: Language; study?: Study }
 const { lang, study } = Astro.props;
 const t = copy[lang];
-const title = study ? study[lang].title + ' — ' + t.nameLine + ' Sommerhoff' : t.title;
+const title = study
+  ? studyLabel(study.id) + ' — ' + t.nameLine + ' Sommerhoff' + (lang === 'de' ? ' (DE)' : '')
+  : t.title;
 const description = study ? study[lang].teaser : t.description;
 ---
 <!doctype html>

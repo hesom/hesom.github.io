@@ -5,7 +5,7 @@ import Comparison from './Comparison.astro';
 import PaperImage from './PaperImage.astro';
 import Icon from './Icon.astro';
 import { sitePath, studies, urlFor, type Language } from '../data/studies';
-import { publications, scholar, studyVenue } from '../data/publications';
+import { publications, scholar, studyLabel, studyVenue } from '../data/publications';
 import { workImages } from '../data/media';
 import { cvPaths } from '../data/cv';
 import { copy } from '../data/copy';
@@ -46,7 +46,7 @@ const recentCount = 5;
                 {images.map(({file, alt}) => <PaperImage src={file} alt={alt[lang]} thumbnail paired={images.length === 2} />)}
               </div>
               <div class="work-description">
-                <h3><a href={urlFor(lang, study)}>{text.title}</a></h3>
+                <h3 lang="en"><a href={urlFor(lang, study)}>{studyLabel(study.id)}</a></h3>
                 <p>{text.teaser}</p>
                 <div class="work-meta">
                   <span class="tools">{study.tools}</span>

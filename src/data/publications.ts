@@ -29,6 +29,7 @@ export const publications = {
     url: 'https://doi.org/10.1109/ICECS66544.2025.11270529',
   },
   sensors: {
+    shortTitle: 'Task Driven Sensor Layouts',
     title: 'Task Driven Sensor Layouts - Joint Optimization of Pixel Layout and Network Parameters',
     authors: 'Hendrik Sommerhoff, Shashank Agnihotri, Mohamed Saleh, Michael Moeller, Margret Keuper, Bhaskar Choubey, Andreas Kolb',
     venue: name('IEEE ICCP'),
@@ -36,6 +37,7 @@ export const publications = {
     url: 'https://doi.org/10.1109/ICCP61108.2024.10644474',
   },
   rendering: {
+    shortTitle: 'Hashed, binned A-buffer for noisy point clouds',
     title: 'Hashed, binned A-buffer for real-time outlier removal and rendering of noisy point clouds',
     authors: 'Hendrik Sommerhoff, Andreas Kolb',
     venue: name('The Visual Computer'),
@@ -112,6 +114,11 @@ export const publications = {
 
 export type Paper = keyof typeof publications;
 export type StudyId = Extract<Paper, 'flow' | 'sensors' | 'rendering' | 'depth' | 'energy'>;
+export function studyLabel(id: StudyId) {
+  const paper = publications[id];
+  return 'shortTitle' in paper ? paper.shortTitle : paper.title;
+}
+
 export function studyVenue(id: StudyId) {
   const paper = publications[id];
   return 'shortVenue' in paper ? paper.shortVenue : paper.venue;

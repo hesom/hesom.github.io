@@ -3,7 +3,7 @@ import Page from '../../../layouts/Page.astro';
 import Icon from '../../../components/Icon.astro';
 import Method from '../../../components/Method.astro';
 import StudyFigures from '../../../components/StudyFigures.astro';
-import { code, publications, studyVenue } from '../../../data/publications';
+import { code, publications, studyLabel, studyVenue } from '../../../data/publications';
 import { languages, home, studies, urlFor, type Study, type Language } from '../../../data/studies';
 import { copy } from '../../../data/copy';
 import Energy from '../../../components/evidence/Energy.astro';
@@ -36,7 +36,7 @@ const Evidence = { flow: Flow, sensors: Sensors, rendering: Rendering, depth: De
         <a class="text-link" href={home(lang) + '#work'}><Icon name="back" size={18}/>{t.back}</a>
         <span>{studyVenue(study.id)[lang]} · {paper.year}</span>
       </div>
-      <h1>{text.title}</h1>
+      <h1 lang="en">{paper.title}</h1>
       <p>{text.lead}</p>
       <dl class="study-summary">
         <div>
@@ -86,7 +86,7 @@ const Evidence = { flow: Flow, sensors: Sensors, rendering: Rendering, depth: De
     </section>
     <a class="next-study" href={urlFor(lang, next)}>
       <span>{t.next}</span>
-      <span>{next[lang].title}</span>
+      <span lang="en">{studyLabel(next.id)}</span>
       <Icon name="arrow" size={29} />
     </a>
     <a class="text-link study-contact" href={home(lang) + '#contact'}>{t.touch} <Icon name="arrow" size={18}/></a>

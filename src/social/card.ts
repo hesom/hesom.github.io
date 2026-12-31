@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { create, type Font } from 'fontkit';
 import sharp from 'sharp';
-import { publications, studyVenue, type StudyId } from '../data/publications';
+import { publications, studyLabel, studyVenue, type StudyId } from '../data/publications';
 import type { Language, Study } from '../data/studies';
 
 const require = createRequire(import.meta.url);
@@ -38,7 +38,7 @@ function studyTitle(title: string) {
       else lines.push(word);
     }
     const leading = size * 1.1;
-    if (lines.every(fits) && lines.length <= 3) {
+    if (lines.every(fits) && lines.length <= 4) {
       const first = 315 - (lines.length - 1) * leading / 2 + size * .32;
       return lines.map((s, i) => line(s, heading, size, 64, first + i * leading)).join('');
     }
@@ -77,7 +77,7 @@ async function figure(key: keyof typeof figures) {
 export async function renderCard(lang: Language, study?: Study) {
   const text = study ? [
     line('Hendrik Sommerhoff', body, 30, 134, 108),
-    studyTitle(study[lang].title),
+    studyTitle(studyLabel(study.id)),
     line(studyVenue(study.id)[lang] + ' · ' + publications[study.id].year, mono, 24, 64, 544, teal),
   ] : [
     line('Hendrik', heading, 88, 60, 262),

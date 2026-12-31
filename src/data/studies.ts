@@ -5,7 +5,6 @@ export const languages = ['en', 'de'] as const;
 export type Language = (typeof languages)[number];
 export type Section = { heading: string; paragraphs: string[] };
 export type StudyCopy = {
-  title: string;
   teaser: string;
   contribution: string;
   outcome: string;
@@ -57,7 +56,6 @@ export const studies: Study[] = [
     slug: 'image-restoration',
     tools: 'Python · PyTorch · FlowADMM',
     en: {
-      title: 'Image restoration with FlowADMM',
       teaser: 'I implemented FlowADMM in PyTorch and tested how well a pretrained flow model restores noisy, blurred, incomplete and low-resolution images.',
       contribution: 'I implemented FlowADMM in PyTorch and wrote the experiment scripts for CelebA and AFHQ-Cat.',
       outcome: `Across five tasks on each dataset, FlowADMM achieved the highest PSNR in ${flowBest('psnr')} of ${flowScores.length} comparisons and the highest SSIM in ${flowBest('ssim')} of ${flowScores.length}.`,
@@ -80,7 +78,6 @@ export const studies: Study[] = [
       },
     },
     de: {
-      title: 'Bildrekonstruktion mit FlowADMM',
       teaser: 'Ich habe FlowADMM in PyTorch implementiert und getestet, wie gut ein vortrainiertes Flow-Modell verrauschte, unscharfe, unvollständige und niedrig aufgelöste Bilder rekonstruiert.',
       contribution: 'Ich habe FlowADMM in PyTorch implementiert und die Skripte für die Experimente mit CelebA und AFHQ-Cat geschrieben.',
       outcome: `Bei fünf Aufgaben pro Datensatz erreichte FlowADMM in ${flowBest('psnr')} von ${flowScores.length} Vergleichen den höchsten PSNR-Wert und in ${flowBest('ssim')} von ${flowScores.length} den höchsten SSIM-Wert.`,
@@ -108,7 +105,6 @@ export const studies: Study[] = [
     slug: 'sensor-design',
     tools: 'Python · PyTorch · PSPNet',
     en: {
-      title: 'Learning a camera’s pixel layout',
       teaser: 'I built a differentiable camera simulator. Trained with a segmentation network, the sensor learned to place more pixels near the horizon.',
       contribution: 'I implemented the sensor as a PyTorch layer. Its backward pass uses a boundary integral to compute how moving a pixel edge changes the measured light.',
       outcome: `On Cityscapes at ${sensor.size} pixels, the learned rectangular grid improved PSPNet’s mIoU by ${gain} percentage points over a uniform grid.`,
@@ -138,7 +134,6 @@ export const studies: Study[] = [
       },
     },
     de: {
-      title: 'Sensorlayouts für die semantische Segmentierung',
       teaser: 'Ich habe einen differenzierbaren Kamerasimulator entwickelt. Beim gemeinsamen Training mit dem Segmentierungsnetz lernte der Sensor, mehr Pixel am Horizont zu platzieren.',
       contribution: 'Ich habe den Sensor als PyTorch-Layer implementiert. Im Backward-Pass berechne ich mit einem Randintegral, wie sich der Messwert ändert, wenn sich eine Pixelgrenze verschiebt.',
       outcome: `Auf Cityscapes erzielte PSPNet bei ${sensor.size} Pixeln mit dem gelernten rechteckigen Raster eine um ${gain.replace('.', ',')} Prozentpunkte höhere mIoU als mit dem gleichmäßigen Raster.`,
@@ -173,7 +168,6 @@ export const studies: Study[] = [
     slug: 'depth-reconstruction',
     tools: 'CNN · DLapSRN · NYU Depth v2',
     en: {
-      title: 'Refining depth maps with surface normals',
       teaser: 'I trained a network to correct depth maps using surface orientation. On NYU Depth v2, mean depth RMSE fell by about 3% to 20% across five backbones.',
       contribution: 'I developed and trained the refinement network to correct depth estimates while keeping the original network’s weights fixed.',
       outcome: `On 654 NYU Depth v2 test images, the study reported a drop in mean depth RMSE of about 3% to 20%, depending on the backbone.`,
@@ -196,7 +190,6 @@ export const studies: Study[] = [
       },
     },
     de: {
-      title: 'Tiefenbilder mit Oberflächennormalen verbessern',
       teaser: 'Ich habe ein Netz trainiert, das Tiefenbilder anhand der Oberflächenorientierung korrigiert. Auf NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) je nach Backbone um rund 3 % bis 20 %.',
       contribution: 'Ich habe das Netz zur Korrektur der Tiefenwerte entwickelt und trainiert. Die Gewichte des ursprünglichen Netzes blieben dabei fest.',
       outcome: `Auf 654 Testbildern aus NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) laut Studie je nach Backbone um rund 3 % bis 20 %.`,
@@ -224,7 +217,6 @@ export const studies: Study[] = [
     slug: 'point-cloud-rendering',
     tools: 'C++ · OpenGL · GLSL · CUDA',
     en: {
-      title: 'Rendering noisy point clouds in real time',
       teaser: 'A stray point can hide the surface behind it. I built an OpenGL renderer that keeps several candidate depths per pixel.',
       contribution: 'I wrote the renderer and shaders from scratch in C++, OpenGL and GLSL and optimized the rendering passes with RenderDoc.',
       outcome: `On a ${memorial.gpu}, the renderer displayed all ${memorial.points.toLocaleString('en')} points of the Memorial scan in real time at ${memorial.resolution} pixels.`,
@@ -263,7 +255,6 @@ export const studies: Study[] = [
       },
     },
     de: {
-      title: 'Punktwolken in Echtzeit rendern',
       teaser: 'Ein einzelner Messfehler kann die Oberfläche dahinter verdecken. Mein OpenGL-Renderer hält deshalb pro Pixel mehrere Tiefenbereiche fest.',
       contribution: 'Ich habe den Renderer und die Shader in C++, OpenGL und GLSL selbst geschrieben und die Renderpässe mit RenderDoc optimiert.',
       outcome: `Auf einer ${memorial.gpu} stellte der Renderer die ${memorial.points.toLocaleString('de')} Punkte der Szene Memorial bei ${memorial.resolution} Pixeln in Echtzeit dar.`,
@@ -307,7 +298,6 @@ export const studies: Study[] = [
     slug: 'plug-and-play-priors',
     tools: 'DnCNN · Plug-and-play · PSNR',
     en: {
-      title: 'When to stop an iterative reconstruction',
       teaser: 'We used a pretrained denoiser to undo blur. The image started getting worse while the optimizer was still making progress.',
       contribution: 'We checked each proposed update against an energy function and used the estimated noise level to stop the iteration.',
       outcome: `For deblurring the House image, lowering the stopping threshold β from ${early.beta} to ${late.beta} raised PSNR from ${early.deblur} to ${late.deblur} dB.`,
@@ -331,7 +321,6 @@ export const studies: Study[] = [
       },
     },
     de: {
-      title: 'Wann sollte man die Rekonstruktion stoppen?',
       teaser: 'Wir haben mit einem vortrainierten Denoiser unscharfe Bilder rekonstruiert. Die Bildqualität nahm schon wieder ab, während die Optimierung noch Fortschritte machte.',
       contribution: 'Wir haben jeden Schritt anhand einer Energiefunktion geprüft und das Abbruchkriterium aus der geschätzten Rauschstärke abgeleitet.',
       outcome: `Beim Deblurring des Testbilds House stieg der PSNR-Wert von ${early.deblur.toLocaleString('de')} auf ${late.deblur.toLocaleString('de')} dB, als wir die Schwelle β von ${early.beta} auf ${late.beta.toLocaleString('de')} senkten.`,

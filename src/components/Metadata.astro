@@ -30,7 +30,7 @@ const data = {
   '@context': 'https://schema.org',
   '@id': url + '#page', url, name: title, description, inLanguage: lang, image,
   ...(study ? {
-    '@type': 'Article', headline: study[lang].title, author: person,
+    '@type': 'Article', headline: publications[study.id].title, author: person,
     citation: citation(publications[study.id]),
   } : {
     '@type': 'ProfilePage', mainEntity: person,
