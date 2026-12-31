@@ -4,12 +4,13 @@ import 'katex/dist/katex.min.css';
 import { methods } from '../data/methods';
 import type { Language, Study } from '../data/studies';
 import Icon from './Icon.astro';
+import Projection from './Projection.astro';
 
 interface Props { lang: Language; study: Study }
 const { lang, study } = Astro.props;
 const method = methods[study.id];
-const steps = method.steps.map(step => ({ ...step[lang], equation: step.equation }));
-const source = study.id === 'sensors' ? 'Preprint' : 'Paper';
+const steps = method.steps.map(step => ({ ...step[lang], equation: step.equation, illustration: step.illustration }));
+const source = study.id === 'sensors' || study.id === 'flow' ? 'Preprint' : 'Paper';
 const range = method.section.includes('–');
 const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 'Sections' : 'Section');
 ---
@@ -23,7 +24,7 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
   </header>
   <p class="intro">{method.intro[lang]}</p>
   <ol role="list">
-    {steps.map(({title, body, equation, note}, index) => (
+    {steps.map(({title, body, equation, note, illustration}, index) => (
       <li>
         <div class="instruction">
           <h3><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</h3>
@@ -33,6 +34,7 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
           <div class="equation" set:html={renderToString(equation, { displayMode: true })} />
           <p>{note.split('$').map((part, i) => i % 2 ? <Fragment set:html={renderToString(part)} /> : part)}</p>
         </div>
+        {illustration === 'projection' && <Projection {lang} />}
       </li>
     ))}
   </ol>
@@ -68,7 +70,7 @@ const section = lang === 'de' ? (range ? 'Abschnitte' : 'Abschnitt') : (range ? 
   .equation { color: var(--teal-dark); font-size: clamp(1rem, 1.3vw, 1.25rem); overflow-x: auto; }
   .equation :global(.katex-display) { margin: .35rem 0 .55rem; }
   .equation :global(.katex-display > .katex) { text-align: left; }
-  .calculation p { font-size: clamp(.97rem, 1.12vw, 1.05rem); line-height: 1.55; }
+  .calculation p { padding-right: .25rem; font-size: clamp(.97rem, 1.12vw, 1.05rem); line-height: 1.55; }
   p :global(.katex) { font-size: 1.08em; color: var(--ink); }
   @media (max-width: 1080px) {
     li { column-gap: 4%; }

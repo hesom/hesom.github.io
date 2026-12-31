@@ -83,12 +83,18 @@ function checkMethod(path, lang, id, nodes) {
   check(content(section).includes(method.heading[lang]) &&
     parts.some(n => attribute(n, 'href') === method.source), path + ' check method heading and source');
   check(steps.length === method.steps.length, path + ' missing method steps');
+  if (id === 'energy') {
+    check(parts.some(n => attribute(n, 'id') === 'projection') &&
+      parts.some(n => attribute(n, 'type') === 'range' && attribute(n, 'id') === 'component'),
+      path + ' missing projection example');
+  }
   for (const [i, step] of method.steps.entries()) {
     const item = steps[i];
     if (!item) continue;
     const display = [...elements(item)].find(n => attribute(n, 'class') === 'equation');
     const math = display ? [...elements(display)] : [];
-    check(content(item).includes(step[lang].title) && !content(item).includes('$') &&
+    const prose = [...elements(item)].filter(n => n.tagName === 'p' || n.tagName === 'h3');
+    check(content(item).includes(step[lang].title) && prose.every(n => !content(n).includes('$')) &&
       math.some(n => n.tagName === 'math') &&
       math.some(n => n.tagName === 'annotation' && content(n).trim() === step.equation.trim()),
       path + ' check method step ' + (i + 1) + ' and its typeset equation');
@@ -219,7 +225,8 @@ function checkFigures(path, lang, id, nodes) {
       path + ' check figure link for ' + key);
   }
   const panels = withClass('published-panel');
-  const dividers = nodes.filter(n => n.tagName === 'input' && attribute(n, 'type') === 'range');
+  const dividers = withClass('slide-tools').flatMap(tools =>
+    [...elements(tools)].filter(n => n.tagName === 'input' && attribute(n, 'type') === 'range'));
   const pairs = id === 'energy' ? 0 : id === 'rendering' ? 4 : 1;
   check(panels.length === pairs * 2 && dividers.length === pairs, path + ' check panels and dividers');
   check(!withClass('view-mode').length && !withClass('figure-credit').length, path + ' obsolete figure controls');

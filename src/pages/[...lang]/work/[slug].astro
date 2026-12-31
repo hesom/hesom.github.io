@@ -60,8 +60,9 @@ const Evidence = { flow: Flow, sensors: Sensors, rendering: Rendering, depth: De
       </nav>
     </header>
     {sensors && <StudyFigures {lang} {study} part="further" />}
-    <StudyFigures {lang} {study} />
+    {study.id !== 'flow' && <StudyFigures {lang} {study} />}
     <Method {lang} {study} />
+    {study.id === 'flow' && <StudyFigures {lang} {study} />}
     <div class="study-grid" id="results">
       <section class="study-part">
         <h2>{text.discussion.heading}</h2>

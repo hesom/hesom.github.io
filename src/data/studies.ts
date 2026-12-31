@@ -58,12 +58,12 @@ export const studies: Study[] = [
     tools: 'Python · PyTorch · FlowADMM',
     en: {
       title: 'Image restoration with FlowADMM',
-      teaser: 'I implemented FlowADMM in PyTorch to restore images with a pretrained flow model. Here it estimates the shape of a cat’s ear from one pixel in sixteen.',
+      teaser: 'I implemented FlowADMM in PyTorch and tested how well a pretrained flow model restores noisy, blurred, incomplete and low-resolution images.',
       contribution: 'I implemented FlowADMM in PyTorch and wrote the experiment scripts for CelebA and AFHQ-Cat.',
       outcome: `Across five tasks on each dataset, FlowADMM achieved the highest PSNR in ${flowBest('psnr')} of ${flowScores.length} comparisons and the highest SSIM in ${flowBest('ssim')} of ${flowScores.length}.`,
-      lead: 'FlowADMM uses a pretrained flow model to reduce blur, fill in missing regions and increase image resolution.',
+      lead: 'FlowADMM alternates between fitting an image to the measurements and refining it with a pretrained flow model.',
       figure: {
-        heading: '4× super-resolution from sparse measurements',
+        heading: 'Example application · 4× super-resolution',
         paragraphs: [
           'We kept every fourth pixel along each axis of an AFHQ-Cat image, then added Gaussian noise. That leaves one noisy measurement per 4 × 4 block. The input is enlarged here to match the output size.',
           'At the tip of the ear, the reconstruction places a smooth contour between the measured pixels. Several contours would fit those samples. The flow model supplies the information about likely edge shapes that the measurements alone cannot provide.',
@@ -81,12 +81,12 @@ export const studies: Study[] = [
     },
     de: {
       title: 'Bildrekonstruktion mit FlowADMM',
-      teaser: 'Ich habe FlowADMM in PyTorch implementiert. Ein vortrainiertes Flow-Modell hilft dabei, die Kontur des Katzenohrs aus nur einem von 16 Pixeln zu schätzen.',
+      teaser: 'Ich habe FlowADMM in PyTorch implementiert und getestet, wie gut ein vortrainiertes Flow-Modell verrauschte, unscharfe, unvollständige und niedrig aufgelöste Bilder rekonstruiert.',
       contribution: 'Ich habe FlowADMM in PyTorch implementiert und die Skripte für die Experimente mit CelebA und AFHQ-Cat geschrieben.',
       outcome: `Bei fünf Aufgaben pro Datensatz erreichte FlowADMM in ${flowBest('psnr')} von ${flowScores.length} Vergleichen den höchsten PSNR-Wert und in ${flowBest('ssim')} von ${flowScores.length} den höchsten SSIM-Wert.`,
-      lead: 'FlowADMM nutzt ein vortrainiertes Flow-Modell, um Unschärfe zu reduzieren, fehlende Bildbereiche zu ergänzen und die Auflösung zu erhöhen.',
+      lead: 'FlowADMM passt das Bild abwechselnd an die Messdaten an und verfeinert es mit einem vortrainierten Flow-Modell.',
       figure: {
-        heading: 'Vierfache Auflösung aus wenigen Messwerten',
+        heading: 'Anwendungsbeispiel · Vierfache Auflösung',
         paragraphs: [
           'Aus einem Bild von AFHQ-Cat haben wir entlang beider Achsen jedes vierte Pixel übernommen und Gaußrauschen addiert. Pro 4 × 4-Block bleibt ein verrauschter Messwert. Für den Vergleich ist die Eingabe auf die Größe der Ausgabe skaliert.',
           'An der Ohrspitze verläuft die rekonstruierte Kontur zwischen den gemessenen Pixeln. Mehrere Konturen wären mit den Messwerten vereinbar. Das Flow-Modell liefert zusätzliche Informationen darüber, welche Kantenverläufe in solchen Bildern wahrscheinlich sind.',
@@ -110,7 +110,7 @@ export const studies: Study[] = [
     en: {
       title: 'Learning a camera’s pixel layout',
       teaser: 'I built a differentiable camera simulator. Trained with a segmentation network, the sensor learned to place more pixels near the horizon.',
-      contribution: 'I wrote a PyTorch layer with custom forward and backward passes to train the sensor layout and segmentation network together.',
+      contribution: 'I implemented the sensor as a PyTorch layer. Its backward pass uses a boundary integral to compute how moving a pixel edge changes the measured light.',
       outcome: `On Cityscapes at ${sensor.size} pixels, the learned rectangular grid improved PSPNet’s mIoU by ${gain} percentage points over a uniform grid.`,
       lead: 'We optimized pixel placement for street scene segmentation while keeping the total number of pixels fixed.',
       figure: {
@@ -140,7 +140,7 @@ export const studies: Study[] = [
     de: {
       title: 'Sensorlayouts für die semantische Segmentierung',
       teaser: 'Ich habe einen differenzierbaren Kamerasimulator entwickelt. Beim gemeinsamen Training mit dem Segmentierungsnetz lernte der Sensor, mehr Pixel am Horizont zu platzieren.',
-      contribution: 'Ich habe einen PyTorch-Layer mit eigenem Forward- und Backward-Pass geschrieben. Damit lassen sich Sensorlayout und Netz gemeinsam trainieren.',
+      contribution: 'Ich habe den Sensor als PyTorch-Layer implementiert. Im Backward-Pass berechne ich mit einem Randintegral, wie sich der Messwert ändert, wenn sich eine Pixelgrenze verschiebt.',
       outcome: `Auf Cityscapes erzielte PSPNet bei ${sensor.size} Pixeln mit dem gelernten rechteckigen Raster eine um ${gain.replace('.', ',')} Prozentpunkte höhere mIoU als mit dem gleichmäßigen Raster.`,
       lead: 'Wir haben die Pixelanordnung für die Segmentierung von Straßenszenen optimiert, ohne die Pixelzahl zu erhöhen.',
       figure: {

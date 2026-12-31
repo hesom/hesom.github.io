@@ -1,0 +1,96 @@
+---
+import type { Language } from '../data/studies';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+---
+<figure class="projection" id="projection">
+  <svg viewBox="0 0 320 158" aria-hidden="true">
+    <rect x="190" y="6" width="124" height="128" fill="#dbece4"/>
+    <path d="M190 6V134" stroke="var(--teal)" stroke-width="1.25"/>
+    <text x="298" y="96" text-anchor="end" fill="var(--teal-dark)">C</text>
+    <path d="M10 124H308m-5 -4 5 4-5 4M110 8V134" fill="none" stroke="#788680"/>
+    <g class="axis" text-anchor="middle">
+      <text x="30" y="150">−1</text>
+      <text x="110" y="150">0</text>
+      <text x="190" y="150" fill="var(--teal-dark)">γ = 1</text>
+      <text x="270" y="150">2</text>
+    </g>
+    <text x="299" y="113">ĝ</text>
+    <line data-proposal x1="110" y1="124" x2="70" y2="44" stroke="var(--ink)" stroke-width="1.8"/>
+    <line data-result x1="110" y1="124" x2="190" y2="44" stroke="var(--teal)" stroke-width="2.2"/>
+    <line data-correction x1="70" y1="44" x2="190" y2="44" stroke="var(--teal)" stroke-dasharray="4 3" stroke-width="1.6"/>
+    <g data-start transform="translate(70 44)">
+      <circle r="3.6" fill="var(--ink)"/>
+      <text x="-7" y="-8" text-anchor="end">d</text>
+    </g>
+    <g data-end transform="translate(190 44)" fill="var(--teal-dark)">
+      <circle r="4" fill="var(--teal)"/>
+      <text x="7" y="-8">d<tspan baseline-shift="sub" font-size="10">k</tspan></text>
+    </g>
+  </svg>
+  <figcaption>
+    <strong>{de ? 'Beispiel mit γ = 1' : 'Example with γ = 1'}</strong>
+    <p>{de
+      ? 'Der Gradient zeigt nach rechts. Liegt der Vorschlag d außerhalb des grünen Halbraums C, verschiebt ihn die Projektion horizontal bis zum Rand. Im Halbraum gilt dₖ = d.'
+      : 'The gradient points right. If the proposal d lies outside the shaded half-space C, the projection moves it horizontally to the boundary. Inside the half-space, dₖ = d.'}</p>
+    <label hidden>
+      <span>{de ? 'Komponente in Gradientenrichtung' : 'Component along the gradient'} <span class="component">⟨d, ĝ⟩</span></span>
+      <input id="component" type="range" min="-1" max="2" step="0.1" value="-0.5" autocomplete="off" />
+    </label>
+    <output for="component">{de ? '−0,5 + 1,5 = 1,0' : '−0.5 + 1.5 = 1.0'}</output>
+  </figcaption>
+</figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('#projection');
+  if (figure) {
+    const input = figure.querySelector('input')!;
+    const output = figure.querySelector('output')!;
+    const format = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const update = () => {
+      // The x axis is the unit gradient. Projection preserves the y coordinate.
+      const component = input.valueAsNumber;
+      const correction = Math.max(0, 1 - component);
+      const start = 110 + 80 * component;
+      const end = 110 + 80 * (component + correction);
+      figure.querySelector('[data-start]')!.setAttribute('transform', `translate(${start} 44)`);
+      figure.querySelector('[data-end]')!.setAttribute('transform', `translate(${end} 44)`);
+      figure.querySelector('[data-proposal]')!.setAttribute('x2', String(start));
+      figure.querySelector('[data-result]')!.setAttribute('x2', String(end));
+      const line = figure.querySelector('[data-correction]')!;
+      line.setAttribute('x1', String(start));
+      line.setAttribute('x2', String(end));
+      output.value = `${format.format(component)} + ${format.format(correction)} = ${format.format(component + correction)}`;
+    };
+    input.addEventListener('input', update);
+    update();
+    figure.querySelector('label')!.hidden = false;
+  }
+</script>
+
+<style>
+  .projection {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    gap: 1.25rem 7%;
+    align-items: center;
+    background: #eaf1ec;
+    margin-top: .75rem;
+    padding: clamp(1.2rem, 3vw, 2.5rem);
+    border-radius: 4px;
+  }
+  svg { width: 100%; max-width: 29rem; justify-self: center; font: italic 16px Georgia, serif; }
+  .axis { font: 12px var(--mono); fill: var(--secondary); }
+  strong { font-weight: 570; font-size: 1.15rem; }
+  p { margin: .4rem 0 .85rem; max-width: 53ch; }
+  label { font-size: .94rem; }
+  .component { white-space: nowrap; }
+  input { display: block; width: 100%; margin: 0; height: 2.5rem; cursor: pointer; accent-color: var(--teal); }
+  output { color: var(--teal-dark); font: 1rem var(--mono); }
+  @media (max-width: 900px) {
+    .projection { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print { label { display: none; } }
+</style>
