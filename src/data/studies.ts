@@ -170,7 +170,7 @@ export const studies: Study[] = [
     en: {
       teaser: 'I trained a network to correct depth maps using surface orientation. On NYU Depth v2, mean depth RMSE fell by about 3% to 20% across five backbones.',
       contribution: 'I developed and trained the refinement network to correct depth estimates while keeping the original network’s weights fixed.',
-      outcome: `On 654 NYU Depth v2 test images, the study reported a drop in mean depth RMSE of about 3% to 20%, depending on the backbone.`,
+      outcome: `The paper reports a drop in mean depth RMSE of about 3% to 20% on 654 NYU Depth v2 test images, depending on the backbone.`,
       lead: 'The network estimates surface orientation directly from the depth map and uses it to correct depth errors.',
       figure: {
         heading: 'Depth errors after 4× upsampling',
@@ -192,7 +192,7 @@ export const studies: Study[] = [
     de: {
       teaser: 'Ich habe ein Netz trainiert, das Tiefenbilder anhand der Oberflächenorientierung korrigiert. Auf NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) je nach Backbone um rund 3 % bis 20 %.',
       contribution: 'Ich habe das Netz zur Korrektur der Tiefenwerte entwickelt und trainiert. Die Gewichte des ursprünglichen Netzes blieben dabei fest.',
-      outcome: `Auf 654 Testbildern aus NYU Depth v2 sank der mittlere Tiefenfehler (RMSE) laut Studie je nach Backbone um rund 3 % bis 20 %.`,
+      outcome: `Laut Paper sank der mittlere Tiefenfehler (RMSE) auf 654 Testbildern aus NYU Depth v2 je nach Backbone um rund 3 % bis 20 %.`,
       lead: 'Das Netz schätzt die Ausrichtung der Oberflächen direkt aus dem Tiefenbild und korrigiert damit die Tiefenwerte.',
       figure: {
         heading: 'Tiefenfehler nach vierfacher Vergrößerung',
